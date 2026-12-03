@@ -86,6 +86,14 @@ input.big{font-size:28px;font-weight:800;padding:12px}
 .opt.on{background:var(--yel);color:#14142b}
 .opt.on .s{color:#3a3a50}
 .opt.on .n{color:var(--ac)}
+.ctabs{display:flex;gap:6px;margin:4px 0 6px}
+.ctab{flex:1;min-height:48px;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:700;font-size:15px;padding:8px 6px;line-height:1.15}
+.ctab small{display:block;font-size:11px;font-weight:700;color:var(--ok);margin-top:2px}
+.ctab.on{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:inset 0 -4px 0 var(--yel)}
+.ctab.on small{color:var(--yel)}
+.si{display:inline-block;background:var(--ok);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.aviso{border-radius:12px;padding:10px 12px;font-size:15px;margin:6px 0 4px;background:var(--warn2);color:var(--warn)}
+.aviso.ok{background:var(--ok2);color:var(--ok)}
 .res .warn{color:var(--warn)} .res .r:has(.warn){color:var(--warn);font-weight:600}
 .res .neg{color:var(--ok)} .res .pos{color:var(--red)}
 .total{background:var(--yel);color:#0a1de6;border-radius:var(--r);padding:16px;text-align:center;margin:10px 0}
@@ -154,6 +162,7 @@ nav button{min-height:56px}
     <div class="chips" id="dayChips"></div>
     <h2 id="hDtos">Descuentos</h2>
     <div id="listDtos"></div>
+    <div id="listSI"></div>
     <h2>Promociones vigentes</h2>
     <div id="listPromos"></div>
   </section>
@@ -169,6 +178,8 @@ nav button{min-height:56px}
       <input class="big" id="cMonto" inputmode="decimal" placeholder="$ 0" autocomplete="off">
       <div style="display:none"><select id="cMedio"></select><select id="cDto"></select></div>
     </div>
+    <div class="ctabs" id="cTabs"></div>
+    <div id="cAviso"></div>
     <h2>Cuotas con crédito <span id="cBase" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
     <div id="cPlanes"></div>
     <div class="total"><div class="lbl">TOTAL A COBRAR</div><div class="val" id="rTotal">$ 0</div><div class="cuo" id="rCuota"></div></div>
@@ -306,6 +317,15 @@ nav button{min-height:56px}
    "notas": "Visa / Master"
   }
  ],
+ "cuotasSinInteres": [
+  {
+   "nombre": "Crédito Mercado Pago",
+   "dias": [6, 0],
+   "minimo2": 50000,
+   "minimo23": 150000,
+   "condiciones": "Pagando con crédito de Mercado Pago."
+  }
+ ],
  "descuentos": [
   {
    "titulo": "Jubilados",
@@ -367,6 +387,8 @@ function migrar(x){(x.descuentos||[]).forEach(function(d){ if(!Array.isArray(d.m
 migrar(D);
 function migrarPlanes(x){(x.planes||[]).forEach(function(p){ if(p.coef==null){ p.coef = 1 + (+p.recargo||0)/100; } delete p.recargo; }); return x;}
 migrarPlanes(D);
+if(!Array.isArray(D.cuotasSinInteres)) D.cuotasSinInteres=[];
+var tabCalc = -1; // -1 = Visa/Master, n = beneficio
 function coefTxt(c){return (+c).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:4})}
 function pctTxt(c){var v=((+c||1)-1)*100; return (v>0?"+":"")+v.toLocaleString("es-AR",{maximumFractionDigits:2})+"%"}
 var planSel = -1;
@@ -441,6 +463,14 @@ function renderHoy(){
   }).join("") : '<div class="card empty">Sin descuentos cargados para este día.</div>';
   $("listDtos").querySelectorAll("[data-calc]").forEach(function(b){b.onclick=function(){abrirCalcCon(+b.dataset.calc)}});
 
+  var bsd = D.cuotasSinInteres.filter(function(b){return (b.dias||[]).indexOf(diaSel)>=0});
+  $("listSI").innerHTML = bsd.length ? '<h2>Cuotas sin interés</h2>'+bsd.map(function(b){
+    var r=[]; if(+b.minimo2>0) r.push('<b>2 cuotas</b> sin interés desde '+money0(b.minimo2)); if(+b.minimo23>0) r.push('<b>2 y 3 cuotas</b> sin interés desde '+money0(b.minimo23));
+    return '<div class="card"><div class="dto"><div class="pct">0%<small>INTERÉS</small></div><div style="flex:1"><p class="t">'+esc(b.nombre)+'</p><div class="m">'+r.join('<br>')+'</div>'+
+      (b.condiciones?'<div class="m" style="margin-top:6px;white-space:pre-line">'+esc(b.condiciones)+'</div>':'')+
+      '<div style="margin-top:10px"><button class="btn small sec" data-si="'+D.cuotasSinInteres.indexOf(b)+'">🧮 Ver cuotas</button></div></div></div></div>';
+  }).join("") : "";
+  $("listSI").querySelectorAll("[data-si]").forEach(function(x){x.onclick=function(){tabCalc=+x.dataset.si;fillCalcSelects();show("calc");$("cMonto").focus()}});
   var hoy = todayISO();
   var ps = D.promociones.filter(function(p){
     var okF = (!p.desde || p.desde<=hoy) && (!p.hasta || p.hasta>=hoy);
@@ -508,7 +538,8 @@ function calc(){
     if(dto.tipo==="reintegro") reint=v; else desc=v;
   }
   var base = monto - desc;
-  var total = base*(+plan.coef||1);
+  var ceSel = coefEf(plan, base);
+  var total = base*ceSel.c;
   var rec = total - base;
   renderPlanes(base);
   var n = Math.max(1, +plan.cuotas||1);
@@ -517,7 +548,8 @@ function calc(){
   var rows = [["Monto de la compra", money(monto), ""]];
   if(falta>0) rows.push(["Faltan "+money0(falta)+" para el "+dto.porcentaje+"% "+dto.titulo+" (mínimo "+money0(dto.minimo)+"). No se aplica.", "—", "warn"]);
   if(dto && !falta && dto.tipo!=="reintegro") rows.push(["Descuento "+dto.porcentaje+"%"+(topeAlc?" (tope alcanzado)":""), "− "+money(desc), "neg"]);
-  if(rec>0.004) rows.push(["Costo financiero (coef. "+coefTxt(plan.coef)+" · "+pctTxt(plan.coef)+")", "+ "+money(rec), "pos"]);
+  if(rec>0.004) rows.push(["Costo financiero (coef. "+coefTxt(ceSel.c)+" · "+pctTxt(ceSel.c)+")", "+ "+money(rec), "pos"]);
+  if(ceSel.si) rows.push(["Cuotas sin interés · "+D.cuotasSinInteres[tabCalc].nombre, "sin recargo", "neg"]);
   rows.push(["Total a cobrar", money(total), ""]);
   if(reint>0) rows.push(["Reintegro que recibe el cliente del banco (no se descuenta en caja)"+(topeAlc?" · tope":""), money(reint), "neg"]);
   if(rec>0.004) rows.push(["Recargo a cargar en el formulario de costo financiero", money(rec), "pos"]);
@@ -528,17 +560,48 @@ function medioCalc(){
   var p=D.planes.filter(function(x){return (x.medios||[]).length})[0];
   return p ? p.medios[0] : (D.medios[0]&&D.medios[0].id);
 }
+function beneficioActivo(b){ return b && (b.dias||[]).indexOf(hoyIdx)>=0; }
+function diasTxt(d){ return (d||[]).slice().sort(function(a,b){return ORDEN.indexOf(a)-ORDEN.indexOf(b)}).map(function(i){return DIAS[i]}).join(", "); }
+function coefEf(p, monto){
+  var b = tabCalc>=0 ? D.cuotasSinInteres[tabCalc] : null;
+  if(b && beneficioActivo(b)){
+    var n=+p.cuotas;
+    if(+b.minimo23>0 && monto>=+b.minimo23 && (n===2||n===3)) return {c:1,si:true};
+    if(+b.minimo2>0 && monto>=+b.minimo2 && n===2) return {c:1,si:true};
+  }
+  return {c:+p.coef||1,si:false};
+}
+function renderTabs(monto){
+  var bs=D.cuotasSinInteres;
+  if(tabCalc>=bs.length) tabCalc=-1;
+  $("cTabs").style.display = bs.length ? "flex" : "none";
+  $("cTabs").innerHTML = '<button class="ctab'+(tabCalc<0?' on':'')+'" data-t="-1">Visa / Master</button>'+
+    bs.map(function(b,i){return '<button class="ctab'+(tabCalc===i?' on':'')+'" data-t="'+i+'">'+esc(b.nombre)+(beneficioActivo(b)?'<small>HOY SIN INTERÉS</small>':'')+'</button>'}).join("");
+  $("cTabs").querySelectorAll("[data-t]").forEach(function(x){x.onclick=function(){tabCalc=+x.dataset.t;calc()}});
+  var av="";
+  if(tabCalc>=0){
+    var b=bs[tabCalc];
+    if(!beneficioActivo(b)) av='<div class="aviso">Hoy '+DIAS_L[hoyIdx].toLowerCase()+' no hay cuotas sin interés. Aplica: '+esc(diasTxt(b.dias))+'. Se cobra con los coeficientes normales.</div>';
+    else if(monto>0){
+      if(+b.minimo23>0 && monto>=+b.minimo23) av='<div class="aviso ok">✔ 2 y 3 cuotas sin interés.</div>';
+      else if(+b.minimo2>0 && monto>=+b.minimo2) av='<div class="aviso ok">✔ 2 cuotas sin interés.'+(+b.minimo23>0?' Faltan '+money0(+b.minimo23-monto)+' para 3 sin interés.':'')+'</div>';
+      else if(+b.minimo2>0) av='<div class="aviso">Faltan '+money0(+b.minimo2-monto)+' para 2 cuotas sin interés (desde '+money0(b.minimo2)+').</div>';
+    }
+  }
+  $("cAviso").innerHTML=av;
+}
 function renderPlanes(base){
+  renderTabs(base);
   var medio = $("cMedio").value;
   var pl = D.planes.map(function(p,i){return [p,i]}).filter(function(x){return (x[0].medios||[]).indexOf(medio)>=0});
   $("cBase").textContent = pl.length ? "· sobre "+money(base) : "";
   $("cPlanes").innerHTML = pl.length ? '<div class="opts">'+pl.map(function(x){
-    var p=x[0], n=Math.max(1,+p.cuotas||1), t=base*(+p.coef||1), cf=t-base;
+    var p=x[0], n=Math.max(1,+p.cuotas||1), ce=coefEf(p,base), t=base*ce.c, cf=t-base;
     return '<button class="opt'+(x[1]===planSel?' on':'')+'" data-p="'+x[1]+'">'+
       '<span class="n">'+n+'<small>'+(n>1?'CUOTAS':'PAGO')+'</small></span>'+
-      '<span class="c">'+(n>1?money(t/n)+' c/u':money(t))+'</span>'+
+      '<span class="c">'+(n>1?money(t/n)+' c/u':money(t))+(ce.si?'<span class="si">SIN INTERÉS</span>':'')+'</span>'+
       '<span class="tt"><b>'+money(t)+'</b>'+(cf>0.004?'<span class="s">CF + '+money(cf)+'</span>':'<span class="s">sin recargo</span>')+'</span>'+
-      '<span class="s">'+esc(p.notas||p.nombre)+(+p.coef>1?' · ×'+coefTxt(p.coef):'')+'</span>'+
+      '<span class="s">'+esc(tabCalc>=0?D.cuotasSinInteres[tabCalc].nombre:(p.notas||p.nombre))+(ce.c>1?' · ×'+coefTxt(ce.c):'')+'</span>'+
     '</button>';
   }).join("")+'</div>' : '<div class="card m">Este medio se cobra en 1 pago, sin recargo.</div>';
   $("cPlanes").querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){planSel=+b.dataset.p;calc()}});
@@ -580,6 +643,8 @@ function renderAll(){renderHeader();renderNet();renderHoy();renderCobrar();fillC
 var SCHEMAS = {
   descuentos:{titulo:"Descuentos por día",nuevo:{titulo:"Nuevo descuento",dias:[],medios:[],porcentaje:10,minimo:0,tope:0,tipo:"caja",condiciones:""},
     campos:[["titulo","Nombre","text"],["dias","Días","dias"],["medios","Medios de pago (ninguno marcado = cualquiera)","medios"],["porcentaje","Porcentaje %","number"],["minimo","Compra mínima en $ (0 = sin mínimo)","number"],["tope","Tope en $ (0 = sin tope)","number"],["tipo","Tipo","tipo"],["condiciones","Condiciones","textarea"]]},
+  cuotasSinInteres:{titulo:"Cuotas sin interés (Mercado Pago, etc.)",nuevo:{nombre:"Nuevo beneficio",dias:[6,0],minimo2:0,minimo23:0,condiciones:""},
+    campos:[["nombre","Nombre (pestaña de la calculadora)","text"],["dias","Días que aplica","dias"],["minimo2","Monto mínimo para 2 cuotas sin interés ($, 0 = no aplica)","number"],["minimo23","Monto mínimo para 2 y 3 cuotas sin interés ($, 0 = no aplica)","number"],["condiciones","Condiciones","textarea"]]},
   promociones:{titulo:"Promociones",nuevo:{titulo:"Nueva promoción",detalle:"",desde:"",hasta:"",dias:[]},
     campos:[["titulo","Nombre","text"],["detalle","Detalle","textarea"],["desde","Desde","date"],["hasta","Hasta","date"],["dias","Solo estos días (vacío = todos)","dias"]]},
   medios:{titulo:"Medios de pago y cómo cobrar",nuevo:{id:"",nombre:"Nuevo medio",pasos:"",notas:""},
@@ -625,7 +690,7 @@ function edHome(){
     }).join("")+
     '<div class="edcard"><p class="t">Link de la app para los cajeros</p><p class="m" style="word-break:break-all">'+SITE_URL+'</p><div class="edrow"><button class="btn small" id="shareApp" style="flex:1">Compartir link</button></div></div>'+
     '<div class="edcard"><p class="t">Cómo actualizar a los cajeros</p><ol class="steps"><li>Cambiá lo que haga falta en cada sección.</li><li>Tocá <b>⬇ Descargar archivo actualizado</b>.</li>'+(WEB?'<li>Abrí <a href="'+REPO_UP+'" target="_blank" rel="noopener"><b>este link para subir</b></a> (con tu cuenta de GitHub), arrastrá el <b>index.html</b> que se descargó y tocá <b>Commit changes</b>.</li><li>En 1 o 2 minutos todos los cajeros reciben la versión nueva solos, la próxima vez que abren la app con señal.</li>':'<li>Mandá ese archivo al grupo de WhatsApp de cajeros. Cada uno lo abre y lo guarda; reemplaza al anterior.</li>')+'</ol></div>';
-  if(hasDraft) $("useDraft").onclick=function(){D=migrarPlanes(migrar(dr));renderAll();edHome();toast("Cambios recuperados")};
+  if(hasDraft) $("useDraft").onclick=function(){D=migrarPlanes(migrar(dr)); if(!Array.isArray(D.cuotasSinInteres)) D.cuotasSinInteres=[];renderAll();edHome();toast("Cambios recuperados")};
   $("edMain").querySelectorAll("[data-g]").forEach(function(i){i.oninput=function(){D[i.dataset.g]=i.value;saveDraft()}});
   $("edMain").querySelectorAll("[data-sec]").forEach(function(b){b.onclick=function(){edList(b.dataset.sec)}});
   $("shareApp").onclick=function(){
