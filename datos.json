@@ -47,7 +47,9 @@
    "id": "fcuyo",
    "nombre": "Financiaciones Cuyo",
    "pasos": "Cliente presentar limite consultado en Recepción junto con DNI (antes de facturar).\nCortar como \"Fin. Cuyo\" y entregar ticket, DNI y limite a recepcionista.",
-   "notas": "Indicar a recepcionista si en la totalidad se abona con este medio de pago."
+   "notas": "Indicar a recepcionista si en la totalidad se abona con este medio de pago.",
+   "corte": "FIN CUYO",
+   "posnet": "Plataforma Fin Cuyo (en la computadora)"
   },
   {
    "id": "escudo",
