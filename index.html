@@ -129,7 +129,15 @@ ol.steps{margin:4px 0 8px;padding-left:22px;font-size:16px}ol.steps li{margin:7p
 .cgrid .cr:last-child>span{border-bottom:0}
 .cgrid .cn{font-weight:700;overflow-wrap:normal!important;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
 .cgrid i{color:var(--mut);font-style:normal}
-.chipk,.chipy{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;line-height:1.25}
+.cres{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.chead{display:none}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);padding:13px 14px;font:inherit;color:inherit;min-height:56px}
+.crow:last-child{border-bottom:0}
+.crow .cn{grid-column:1/-1;font-weight:700;font-size:16px}
+.cv{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.cv small{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cv i{color:var(--mut);font-style:normal}
+.chipk,.chipy{word-break:normal;overflow-wrap:normal;hyphens:manual;max-width:100%;display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;line-height:1.25}
 .chipk{background:var(--ink);color:#fff}.chipy{background:var(--yel);color:#0B0B0F}
 .paso{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
 .paso .ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
@@ -203,6 +211,12 @@ nav#tabs button.on{color:var(--tx);font-weight:700}
 nav#tabs button::after{content:"";width:18px;height:3px;border-radius:3px;background:transparent}
 nav#tabs button.on::after{background:var(--yel)}
 @media (max-width:360px){nav#tabs button{font-size:9.5px;letter-spacing:-.01em}}
+@media (min-width:700px){
+  .chead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .crow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .crow .cn{grid-column:auto}
+  .cv small{display:none}
+}
 /* editor */
 #ed{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow:auto}
 #ed.on{display:block}
@@ -719,14 +733,14 @@ var I_POS='<rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M
 function renderCobrar(){
   var q = ($("qCobrar").value||"").toLowerCase();
   var ms = D.medios.filter(function(m){return !q || [m.nombre,m.corte,m.posnet,m.pasos,m.cortePasos,m.posnetPasos].join(" ").toLowerCase().indexOf(q)>=0});
-  var res = '<div class="sec" style="margin-top:6px"><h2>Resumen rápido</h2><span>Tocá para ver el detalle</span></div><div class="cgrid"><div class="ch">Medio</div><div class="ch">Se corta por</div><div class="ch">Se cobra con</div>'+
-    ms.map(function(m){ return '<button class="cr" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cc">'+(m.corte?'<b class="chipk">'+esc(m.corte)+'</b>':'<i>—</i>')+'</span><span class="cp">'+(m.posnet?'<b class="chipy">'+esc(m.posnet)+'</b>':'<i>—</i>')+'</span></button>'; }).join("")+'</div>';
+  var res = '<div class="sec" style="margin-top:6px"><h2>Resumen rápido</h2><span>Tocá para ver el detalle</span></div><div class="cres"><div class="chead"><span>Medio</span><span>Corte</span><span>Cobro</span></div>'+
+    ms.map(function(m){ return '<button class="crow" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cv"><small>Corte</small>'+(m.corte?'<b class="chipk">'+esc(m.corte)+'</b>':'<i>—</i>')+'</span><span class="cv"><small>Cobro</small>'+(m.posnet?'<b class="chipy">'+esc(m.posnet)+'</b>':'<i>—</i>')+'</span></button>'; }).join("")+'</div>';
   var det = ms.map(function(m){
     var pl = D.planes.filter(function(p){return (p.medios||[]).indexOf(m.id)>=0});
     var hoyD = D.descuentos.filter(function(d){return d.medios && d.medios.indexOf(m.id)>=0 && (d.dias||[]).indexOf(hoyIdx)>=0});
     var hd = hoyD.map(function(d){return '<span class="tag '+(d.tipo==="reintegro"?"w":"ok")+'">Hoy '+esc(d.porcentaje)+'% '+esc(d.titulo)+'</span>'}).join("");
-    var paso1 = (m.corte||m.cortePasos) ? '<div class="paso"><div class="ph"><span class="pn1">1</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_CAJA+'</svg><span>Cortar en IntelliMarket</span></div>'+(m.corte?'<div class="pval k">'+esc(m.corte)+'</div>':'')+(m.cortePasos?'<ol class="steps">'+pasosHTML(m.cortePasos)+'</ol>':'')+'</div>' : '';
-    var paso2 = (m.posnet||m.posnetPasos) ? '<div class="paso"><div class="ph"><span class="pn1">'+(paso1?2:1)+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_POS+'</svg><span>Cobrar con</span></div>'+(m.posnet?'<div class="pval y">'+esc(m.posnet)+'</div>':'')+(m.posnetPasos?'<ol class="steps">'+pasosHTML(m.posnetPasos)+'</ol>':'')+'</div>' : '';
+    var paso1 = (m.corte||m.cortePasos) ? '<div class="paso"><div class="ph"><span class="pn1">1</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_CAJA+'</svg><span>Corte en IntelliMarket</span></div>'+(m.corte?'<div class="pval k">'+esc(m.corte)+'</div>':'')+(m.cortePasos?'<ol class="steps">'+pasosHTML(m.cortePasos)+'</ol>':'')+'</div>' : '';
+    var paso2 = (m.posnet||m.posnetPasos) ? '<div class="paso"><div class="ph"><span class="pn1">'+(paso1?2:1)+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_POS+'</svg><span>Cobro con</span></div>'+(m.posnet?'<div class="pval y">'+esc(m.posnet)+'</div>':'')+(m.posnetPasos?'<ol class="steps">'+pasosHTML(m.posnetPasos)+'</ol>':'')+'</div>' : '';
     var gen = m.pasos ? '<div class="paso"><div class="ph"><span>Paso a paso</span></div><ol class="steps">'+pasosHTML(m.pasos)+'</ol></div>' : '';
     var plh = pl.length ? '<p class="t" style="margin-top:12px">Planes disponibles</p>'+pl.map(function(p){
       return '<div class="plan"><span>'+esc(p.nombre)+(p.notas?' <span class="m">· '+esc(p.notas)+'</span>':'')+'</span><b>'+(+p.coef>1?'× '+coefTxt(p.coef)+' ('+pctTxt(p.coef)+')':'Sin recargo')+'</b></div>';
