@@ -134,6 +134,15 @@ ol.steps{margin:4px 0 8px;padding-left:22px;font-size:16px}ol.steps li{margin:7p
 .crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);padding:13px 14px;font:inherit;color:inherit;min-height:56px}
 .crow:last-child{border-bottom:0}
 .crow .cn{grid-column:1/-1;font-weight:700;font-size:16px}
+.crow.grp-h{background:var(--bg);min-height:44px;padding:10px 14px}
+.crow.grp-h .cn{font-size:15px}
+.cnn{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
+.crow.sub{padding-left:28px}
+.crow.sub .cn{font-size:15px;font-weight:600}
+.vnota{display:block;font-size:12px;font-weight:700;color:var(--ok);margin-top:2px}
+.vt .vr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
+.vt .vr:last-child{border-bottom:0}
+.vt .vn{font-weight:600;font-size:15px}
 .cv{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .cv small{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .cv i{color:var(--mut);font-style:normal}
@@ -215,6 +224,8 @@ nav#tabs button.on::after{background:var(--yel)}
   .chead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
   .crow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);align-items:center}
   .crow .cn{grid-column:auto}
+  .crow.grp-h{grid-template-columns:1fr}
+  .crow.sub{padding-left:30px}
   .cv small{display:none}
 }
 /* editor */
@@ -367,7 +378,7 @@ nav#tabs button.on::after{background:var(--yel)}
  "ejemplo": false,
  "empresa": "Supermercado Europa",
  "sucursal": "Sucursal Maipú",
- "actualizado": "2026-12-03",
+ "actualizado": "2026-12-04",
  "encargados": [
   {
    "nombre": "Encargado general",
@@ -380,19 +391,27 @@ nav#tabs button.on::after{background:var(--yel)}
    "id": "efectivo",
    "nombre": "Efectivo",
    "pasos": "Ingresar los productos y presionar SUBTOTAL.\nElegir forma de pago EFECTIVO.\nIngresar el monto que entrega el cliente.\nEntregar el vuelto contándolo frente al cliente.",
-   "notas": "Billetes de $10.000 y $20.000: revisar marca de agua e hilo de seguridad."
+   "notas": "Billetes de $10.000 y $20.000: revisar marca de agua e hilo de seguridad.",
+   "corte": "EFECTIVO",
+   "posnet": "Efectivo"
   },
   {
    "id": "debito",
    "nombre": "Tarjeta de débito",
    "pasos": "SUBTOTAL y elegir DÉBITO.\nCargar el monto en el posnet y pasar o acercar la tarjeta.\nEsperar APROBADO y entregar copia al cliente.\nAbrochar el cupón del comercio al ticket.",
-   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa."
+   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa o Mastercard al cortar.",
+   "corte": "",
+   "posnet": "Posnet Mercado Pago",
+   "variantes": "Visa Débito | VISA DÉBITO | Posnet Mercado Pago\nMastercard Débito | MASTERCARD DÉBITO | Posnet Mercado Pago"
   },
   {
    "id": "credito",
    "nombre": "Tarjeta de crédito",
    "pasos": "SUBTOTAL y elegir CRÉDITO.\nPreguntar en cuántas cuotas y confirmar el recargo con la calculadora.\nCargar monto y cantidad de cuotas en el posnet.\nVerificar que la cantidad de cuotas del cupón coincida.\nHacer firmar si el posnet lo pide y guardar el cupón.",
-   "notas": "Si el cliente elige cuotas con recargo, informarle el total ANTES de pasar la tarjeta."
+   "notas": "Si el cliente elige cuotas con recargo, informarle el total ANTES de pasar la tarjeta.\n1 pago: sin interés con todas. Desde 2 cuotas: con recargo (ver calculadora). Naranja: 4 cuotas sin interés.",
+   "corte": "",
+   "posnet": "Posnet Mercado Pago",
+   "variantes": "Visa | VISA CRÉDITO | Posnet Mercado Pago\nMastercard | MASTERCARD CRÉDITO | Posnet Mercado Pago\nAmerican Express | AMERICAN EXPRESS | Posnet Mercado Pago\nNaranja | NARANJA | Posnet Mercado Pago | 4 cuotas sin interés\nMontemar | MONTEMAR | Posnet Mercado Pago"
   },
   {
    "id": "qr",
@@ -403,14 +422,25 @@ nav#tabs button.on::after{background:var(--yel)}
   {
    "id": "fcuyo",
    "nombre": "Financiaciones Cuyo",
-   "pasos": "SUBTOTAL y elegir FINANCIACIONES CUYO.\nIngresar a la plataforma de la financiera y cargar la operación.\nEsperar la aprobación y anotar el número de operación.\nCerrar la venta en caja con ese número.",
-   "notas": "Ejemplo: completar con el procedimiento real de la plataforma."
+   "pasos": "Cliente presentar limite consultado en Recepción junto con DNI (antes de facturar).\nCortar como \"Fin. Cuyo\" y entregar ticket, DNI y limite a recepcionista.",
+   "notas": "Indicar a recepcionista si en la totalidad se abona con este medio de pago."
+  },
+  {
+   "id": "gocuota",
+   "nombre": "GoCuota",
+   "corte": "GOCUOTA",
+   "cortePasos": "",
+   "posnet": "Plataforma GoCuota (en la computadora)",
+   "posnetPasos": "",
+   "variantes": "",
+   "pasos": "",
+   "notas": ""
   },
   {
    "id": "transfer",
    "nombre": "Transferencia",
-   "pasos": "Solo si la empresa lo habilita.\nPasar alias/CBU de la empresa.\nVerificar acreditación con el encargado antes de entregar la mercadería.",
-   "notas": "Ejemplo: confirmar con el encargado si se acepta."
+   "pasos": "\nPasar alias/CBU de la empresa.\nVerificar acreditación, captura y enviar comprobante a recepción.\nCortar como \"Cheque\"",
+   "notas": "Imprimir comprobante y presentar junto con planilla."
   }
  ],
  "planes": [
@@ -421,7 +451,7 @@ nav#tabs button.on::after{background:var(--yel)}
    ],
    "cuotas": 1,
    "coef": 1,
-   "notas": "Visa / Master"
+   "notas": "Tarjetas de crédito"
   },
   {
    "nombre": "2 cuotas",
@@ -430,7 +460,7 @@ nav#tabs button.on::after{background:var(--yel)}
    ],
    "cuotas": 2,
    "coef": 1.0481,
-   "notas": "Visa / Master"
+   "notas": "Tarjetas de crédito"
   },
   {
    "nombre": "3 cuotas",
@@ -439,7 +469,7 @@ nav#tabs button.on::after{background:var(--yel)}
    ],
    "cuotas": 3,
    "coef": 1.0656,
-   "notas": "Visa / Master"
+   "notas": "Tarjetas de crédito"
   },
   {
    "nombre": "6 cuotas",
@@ -448,7 +478,7 @@ nav#tabs button.on::after{background:var(--yel)}
    ],
    "cuotas": 6,
    "coef": 1.119,
-   "notas": "Visa / Master"
+   "notas": "Tarjetas de crédito"
   },
   {
    "nombre": "9 cuotas",
@@ -457,7 +487,7 @@ nav#tabs button.on::after{background:var(--yel)}
    ],
    "cuotas": 9,
    "coef": 1.1865,
-   "notas": "Visa / Master"
+   "notas": "Tarjetas de crédito"
   },
   {
    "nombre": "12 cuotas",
@@ -466,7 +496,7 @@ nav#tabs button.on::after{background:var(--yel)}
    ],
    "cuotas": 12,
    "coef": 1.2493,
-   "notas": "Visa / Master"
+   "notas": "Tarjetas de crédito"
   }
  ],
  "cuotasSinInteres": [
@@ -479,6 +509,23 @@ nav#tabs button.on::after{background:var(--yel)}
    "minimo2": 50000,
    "minimo23": 150000,
    "condiciones": "Pagando con crédito de Mercado Pago."
+  },
+  {
+   "nombre": "Naranja",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "cuotasSI": "4",
+   "minimo": 0,
+   "minimo2": 0,
+   "minimo23": 0,
+   "condiciones": "Solo con tarjeta Naranja. El resto de las cuotas, con coeficiente normal."
   }
  ],
  "descuentos": [
@@ -636,7 +683,7 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTime
 /* ---------- header / red ---------- */
 var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var VISTA="inicio";
-var TITULOS={promos:"Promociones",cobrar:"Cortar y cobrar",calc:"Cuotas con crédito",precio:"Consultar precio",forms:"Formularios"};
+var TITULOS={promos:"Promociones",cobrar:"Medios de pago",calc:"Cuotas con crédito",precio:"Consultar precio",forms:"Formularios"};
 function tituloVista(){ var d=new Date(); $("hTitle").textContent = VISTA==="inicio" ? DIAS_L[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()] : TITULOS[VISTA]; }
 function renderHeader(){
   tituloVista();
@@ -687,6 +734,7 @@ function cardDto(d){
 }
 function cardSI(b){
   var r=[]; if(+b.minimo2>0) r.push('2 cuotas desde '+money0(b.minimo2)); if(+b.minimo23>0) r.push('2 y 3 cuotas desde '+money0(b.minimo23));
+  if(siCuotas(b).length) r.push(siCuotas(b).join(" y ")+' cuotas sin interés'+(+b.minimo>0?' desde '+money0(b.minimo):''));
   return '<div class="pc2"><div class="pv">0%</div><div class="pt">'+esc(b.nombre)+'</div><div class="pd">'+esc(r.join("\n"))+'</div>'+
     '<button class="btn small sec" data-si="'+D.cuotasSinInteres.indexOf(b)+'">Ver cuotas</button></div>';
 }
@@ -696,9 +744,9 @@ var ICQA={scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1
 function renderInicio(){
   var h="";
   novedadesActivas().forEach(function(n){ h+='<div class="nov"><div class="k">NOVEDAD'+(n.desde?' · '+fecha(n.desde):'')+'</div>'+(n.titulo?'<div class="h">'+esc(n.titulo)+'</div>':'')+(n.texto?'<div class="d">'+esc(n.texto)+'</div>':'')+'</div>'; });
-  var si=D.cuotasSinInteres.filter(beneficioActivo)[0], dsH=dtosDia(hoyIdx).slice().sort(function(a,b){return (+b.porcentaje||0)-(+a.porcentaje||0)}), prH=promosDia(hoyIdx);
+  var si=D.cuotasSinInteres.filter(function(b){return beneficioActivo(b)&&(b.dias||[]).length<7})[0], dsH=dtosDia(hoyIdx).slice().sort(function(a,b){return (+b.porcentaje||0)-(+a.porcentaje||0)}), prH=promosDia(hoyIdx);
   if(si){
-    var txt = +si.minimo23>0 ? "2 y 3 cuotas sin interés desde "+money0(si.minimo23) : "2 cuotas sin interés desde "+money0(si.minimo2);
+    var txt = siCuotas(si).length ? siCuotas(si).join(" y ")+" cuotas sin interés"+(+si.minimo>0?" desde "+money0(si.minimo):"") : (+si.minimo23>0 ? "2 y 3 cuotas sin interés desde "+money0(si.minimo23) : "2 cuotas sin interés desde "+money0(si.minimo2));
     h+='<button class="hero" id="heroBtn" data-si="'+D.cuotasSinInteres.indexOf(si)+'"><div><div class="k">BENEFICIO DE HOY</div><div class="h">'+esc(si.nombre)+'</div><div class="d">'+esc(txt)+'</div></div><div class="big">0%</div></button>';
   } else if(dsH.length){ var d=dsH[0];
     h+='<div class="hero"><div><div class="k">BENEFICIO DESTACADO</div><div class="h">'+esc(d.titulo)+'</div><div class="d">'+esc((d.tipo==="reintegro"?"Reintegro del banco":"Descuento en caja")+(+d.minimo>0?" desde "+money0(d.minimo):"")+" · "+mediosTexto(d))+'</div></div><div class="big">'+esc(d.porcentaje)+'%</div></div>';
@@ -730,24 +778,34 @@ function renderPromos(){
 function pasosHTML(t){ return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join(""); }
 var I_CAJA='<rect x="3" y="11" width="18" height="9" rx="2"></rect><path d="M6 11V5h8v6M8 8h4M7 15h.01M11 15h.01M15 15h.01"></path>';
 var I_POS='<rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M9 6.5h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h6"></path>';
+function variantes(m){ return String(m.variantes||"").split("\n").map(function(l){return l.split("|").map(function(x){return x.trim()})}).filter(function(a){return a[0]}).map(function(a){return {nombre:a[0],corte:a[1]||"",posnet:a[2]||"",nota:a[3]||""}}); }
+function chipK(t){ return t?'<b class="chipk">'+esc(t)+'</b>':'<i>—</i>'; }
+function chipY(t){ return t?'<b class="chipy">'+esc(t)+'</b>':'<i>—</i>'; }
 function renderCobrar(){
   var q = ($("qCobrar").value||"").toLowerCase();
-  var ms = D.medios.filter(function(m){return !q || [m.nombre,m.corte,m.posnet,m.pasos,m.cortePasos,m.posnetPasos].join(" ").toLowerCase().indexOf(q)>=0});
+  var ms = D.medios.filter(function(m){return !q || [m.nombre,m.corte,m.posnet,m.pasos,m.cortePasos,m.posnetPasos,m.variantes].join(" ").toLowerCase().indexOf(q)>=0});
   var res = '<div class="sec" style="margin-top:6px"><h2>Resumen rápido</h2><span>Tocá para ver el detalle</span></div><div class="cres"><div class="chead"><span>Medio</span><span>Se corta por</span><span>Se cobra con</span></div>'+
-    ms.map(function(m){ return '<button class="crow" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cv"><small>Se corta por</small>'+(m.corte?'<b class="chipk">'+esc(m.corte)+'</b>':'<i>—</i>')+'</span><span class="cv"><small>Se cobra con</small>'+(m.posnet?'<b class="chipy">'+esc(m.posnet)+'</b>':'<i>—</i>')+'</span></button>'; }).join("")+'</div>';
+    ms.map(function(m){
+      var vs=variantes(m);
+      if(!vs.length) return '<button class="crow" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cv"><small>Se corta por</small>'+chipK(m.corte)+'</span><span class="cv"><small>Se cobra con</small>'+chipY(m.posnet)+'</span></button>';
+      return '<button class="crow grp-h" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+' <span class="cnn">'+vs.length+' opciones</span></span></button>'+
+        vs.map(function(v){ return '<button class="crow sub" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(v.nombre)+(v.nota?'<span class="vnota">'+esc(v.nota)+'</span>':'')+'</span><span class="cv"><small>Se corta por</small>'+chipK(v.corte||m.corte)+'</span><span class="cv"><small>Se cobra con</small>'+chipY(v.posnet||m.posnet)+'</span></button>'; }).join("");
+    }).join("")+'</div>';
   var det = ms.map(function(m){
     var pl = D.planes.filter(function(p){return (p.medios||[]).indexOf(m.id)>=0});
     var hoyD = D.descuentos.filter(function(d){return d.medios && d.medios.indexOf(m.id)>=0 && (d.dias||[]).indexOf(hoyIdx)>=0});
     var hd = hoyD.map(function(d){return '<span class="tag '+(d.tipo==="reintegro"?"w":"ok")+'">Hoy '+esc(d.porcentaje)+'% '+esc(d.titulo)+'</span>'}).join("");
     var paso1 = (m.corte||m.cortePasos) ? '<div class="paso"><div class="ph"><span class="pn1">1</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_CAJA+'</svg><span>Se corta por (IntelliMarket)</span></div>'+(m.corte?'<div class="pval k">'+esc(m.corte)+'</div>':'')+(m.cortePasos?'<ol class="steps">'+pasosHTML(m.cortePasos)+'</ol>':'')+'</div>' : '';
     var paso2 = (m.posnet||m.posnetPasos) ? '<div class="paso"><div class="ph"><span class="pn1">'+(paso1?2:1)+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_POS+'</svg><span>Se cobra con</span></div>'+(m.posnet?'<div class="pval y">'+esc(m.posnet)+'</div>':'')+(m.posnetPasos?'<ol class="steps">'+pasosHTML(m.posnetPasos)+'</ol>':'')+'</div>' : '';
+    var vs = variantes(m);
+    var vtab = vs.length ? '<div class="paso"><div class="ph"><span>Opciones</span></div><div class="vt">'+vs.map(function(v){return '<div class="vr"><span class="vn">'+esc(v.nombre)+(v.nota?'<span class="vnota">'+esc(v.nota)+'</span>':'')+'</span><span>'+chipK(v.corte||m.corte)+'</span><span>'+chipY(v.posnet||m.posnet)+'</span></div>'}).join("")+'</div></div>' : '';
     var gen = m.pasos ? '<div class="paso"><div class="ph"><span>Paso a paso</span></div><ol class="steps">'+pasosHTML(m.pasos)+'</ol></div>' : '';
     var plh = pl.length ? '<p class="t" style="margin-top:12px">Planes disponibles</p>'+pl.map(function(p){
       return '<div class="plan"><span>'+esc(p.nombre)+(p.notas?' <span class="m">· '+esc(p.notas)+'</span>':'')+'</span><b>'+(+p.coef>1?'× '+coefTxt(p.coef)+' ('+pctTxt(p.coef)+')':'Sin recargo')+'</b></div>';
     }).join("") : "";
     return '<details class="card" id="med-'+esc(m.id)+'"><summary><div style="min-width:0"><p class="t">'+esc(m.nombre)+'</p><div class="m" style="font-size:14px">'+
       [m.corte?'Se corta por '+esc(m.corte):'', m.posnet?'se cobra con '+esc(m.posnet):''].filter(Boolean).join(' · ')+'</div>'+(hd?'<div class="tags">'+hd+'</div>':'')+'</div></summary><div class="body">'+
-      paso1+paso2+gen+(m.notas?'<div class="note" style="white-space:pre-line">'+esc(m.notas)+'</div>':'')+plh+
+      vtab+paso1+paso2+gen+(m.notas?'<div class="note" style="white-space:pre-line">'+esc(m.notas)+'</div>':'')+plh+
       (pl.length?'<div style="margin-top:12px"><button class="btn small sec" data-m="'+esc(m.id)+'">Ver cuotas en la calculadora</button></div>':'')+'</div></details>';
   }).join("");
   $("listMedios").innerHTML = ms.length ? res+'<div class="sec"><h2>Paso a paso por medio</h2></div>'+det : '<div class="card empty">Sin resultados.</div>';
@@ -780,7 +838,7 @@ function fillCalcSelects(keepDto){
 }
 function calc(){
   var monto = parseMonto($("cMonto").value);
-  var plan = planSel>=0 && D.planes[planSel] ? D.planes[planSel] : {cuotas:1,coef:1,nombre:"1 pago"};
+  var plan = planActual();
   var dto = $("cDto").value!=="" ? D.descuentos[+$("cDto").value] : null;
   var desc=0, reint=0, topeAlc=false, falta=0;
   if(dto && +dto.minimo>0 && monto < +dto.minimo){ falta = +dto.minimo - monto; }
@@ -815,12 +873,24 @@ function medioCalc(){
 }
 function beneficioActivo(b){ return b && (b.dias||[]).indexOf(hoyIdx)>=0; }
 function diasTxt(d){ return (d||[]).slice().sort(function(a,b){return ORDEN.indexOf(a)-ORDEN.indexOf(b)}).map(function(i){return DIAS[i]}).join(", "); }
+function siCuotas(b){ return String((b&&b.cuotasSI)||"").split(/[^0-9]+/).filter(Boolean).map(Number); }
+function listaPlanes(){
+  var medio=$("cMedio").value||medioCalc();
+  var pl=D.planes.map(function(p,i){return [p,i]}).filter(function(x){return (x[0].medios||[]).indexOf(medio)>=0});
+  var b=tabCalc>=0?D.cuotasSinInteres[tabCalc]:null;
+  if(b && beneficioActivo(b)) siCuotas(b).forEach(function(n){ if(!pl.some(function(x){return +x[0].cuotas===n})) pl.push([{nombre:n+" cuotas",cuotas:n,coef:1,notas:b.nombre},"x"+n]); });
+  pl.sort(function(a,c){return (+a[0].cuotas)-(+c[0].cuotas)});
+  if(!pl.some(function(x){return x[1]===planSel})) planSel = pl.length ? pl[0][1] : -1;
+  return pl;
+}
+function planActual(){ var pl=listaPlanes(); for(var i=0;i<pl.length;i++) if(pl[i][1]===planSel) return pl[i][0]; return {cuotas:1,coef:1,nombre:"1 pago"}; }
 function coefEf(p, monto){
   var b = tabCalc>=0 ? D.cuotasSinInteres[tabCalc] : null;
   if(b && beneficioActivo(b)){
     var n=+p.cuotas;
     if(+b.minimo23>0 && monto>=+b.minimo23 && (n===2||n===3)) return {c:1,si:true};
     if(+b.minimo2>0 && monto>=+b.minimo2 && n===2) return {c:1,si:true};
+    if(siCuotas(b).indexOf(n)>=0 && monto>=(+b.minimo||0)) return {c:1,si:true};
   }
   return {c:+p.coef||1,si:false};
 }
@@ -828,7 +898,7 @@ function renderTabs(monto){
   var bs=D.cuotasSinInteres;
   if(tabCalc>=bs.length) tabCalc=-1;
   $("cTabs").style.display = bs.length ? "flex" : "none";
-  $("cTabs").innerHTML = '<button class="ctab'+(tabCalc<0?' on':'')+'" data-t="-1">Visa / Master</button>'+
+  $("cTabs").innerHTML = '<button class="ctab'+(tabCalc<0?' on':'')+'" data-t="-1">Tarjetas</button>'+
     bs.map(function(b,i){return '<button class="ctab'+(tabCalc===i?' on':'')+'" data-t="'+i+'">'+esc(b.nombre)+(beneficioActivo(b)?'<small>HOY SIN INTERÉS</small>':'')+'</button>'}).join("");
   $("cTabs").querySelectorAll("[data-t]").forEach(function(x){x.onclick=function(){tabCalc=+x.dataset.t;calc()}});
   var av="";
@@ -839,6 +909,7 @@ function renderTabs(monto){
       if(+b.minimo23>0 && monto>=+b.minimo23) av='<div class="aviso ok">✔ 2 y 3 cuotas sin interés.</div>';
       else if(+b.minimo2>0 && monto>=+b.minimo2) av='<div class="aviso ok">✔ 2 cuotas sin interés.'+(+b.minimo23>0?' Faltan '+money0(+b.minimo23-monto)+' para 3 sin interés.':'')+'</div>';
       else if(+b.minimo2>0) av='<div class="aviso">Faltan '+money0(+b.minimo2-monto)+' para 2 cuotas sin interés (desde '+money0(b.minimo2)+').</div>';
+      if(siCuotas(b).length){ var cs=siCuotas(b).join(" y "); av = (monto>=(+b.minimo||0)) ? '<div class="aviso ok">✔ '+cs+' cuotas sin interés con '+esc(b.nombre)+'. El resto, con coeficiente normal.</div>' : '<div class="aviso">Faltan '+money0((+b.minimo||0)-monto)+' para '+cs+' cuotas sin interés.</div>'; }
     }
   }
   $("cAviso").innerHTML=av;
@@ -846,7 +917,7 @@ function renderTabs(monto){
 function renderPlanes(base){
   renderTabs(base);
   var medio = $("cMedio").value;
-  var pl = D.planes.map(function(p,i){return [p,i]}).filter(function(x){return (x[0].medios||[]).indexOf(medio)>=0});
+  var pl = listaPlanes();
   $("cBase").textContent = pl.length ? "· sobre "+money(base) : "";
   $("cPlanes").innerHTML = pl.length ? '<div class="opts">'+pl.map(function(x){
     var p=x[0], n=Math.max(1,+p.cuotas||1), ce=coefEf(p,base), t=base*ce.c, cf=t-base;
@@ -857,7 +928,7 @@ function renderPlanes(base){
       '<span class="s">'+esc(tabCalc>=0?D.cuotasSinInteres[tabCalc].nombre:(p.notas||p.nombre))+(ce.c>1?' · ×'+coefTxt(ce.c):'')+'</span>'+
     '</button>';
   }).join("")+'</div>' : '<div class="card m">Este medio se cobra en 1 pago, sin recargo.</div>';
-  $("cPlanes").querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){planSel=+b.dataset.p;calc()}});
+  $("cPlanes").querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){ var v=b.dataset.p; planSel=/^x/.test(v)?v:+v; calc(); }});
 }
 function abrirCalcCon(i){
   var d = D.descuentos[i];
@@ -1010,14 +1081,14 @@ function renderAll(){renderHeader();renderNet();renderInicio();renderPromos();re
 var SCHEMAS = {
   descuentos:{titulo:"Descuentos por día",nuevo:{titulo:"Nuevo descuento",dias:[],medios:[],porcentaje:10,minimo:0,tope:0,tipo:"caja",condiciones:""},
     campos:[["titulo","Nombre","text"],["dias","Días","dias"],["medios","Medios de pago (ninguno marcado = cualquiera)","medios"],["porcentaje","Porcentaje %","number"],["minimo","Compra mínima en $ (0 = sin mínimo)","number"],["tope","Tope en $ (0 = sin tope)","number"],["tipo","Tipo","tipo"],["condiciones","Condiciones","textarea"]]},
-  cuotasSinInteres:{titulo:"Cuotas sin interés (Mercado Pago, etc.)",nuevo:{nombre:"Nuevo beneficio",dias:[6,0],minimo2:0,minimo23:0,condiciones:""},
-    campos:[["nombre","Nombre (pestaña de la calculadora)","text"],["dias","Días que aplica","dias"],["minimo2","Monto mínimo para 2 cuotas sin interés ($, 0 = no aplica)","number"],["minimo23","Monto mínimo para 2 y 3 cuotas sin interés ($, 0 = no aplica)","number"],["condiciones","Condiciones","textarea"]]},
+  cuotasSinInteres:{titulo:"Cuotas sin interés (Mercado Pago, Naranja, etc.)",nuevo:{nombre:"Nuevo beneficio",dias:[0,1,2,3,4,5,6],cuotasSI:"",minimo:0,minimo2:0,minimo23:0,condiciones:""},
+    campos:[["nombre","Nombre (pestaña de la calculadora)","text"],["dias","Días que aplica","dias"],["cuotasSI","Cuotas sin interés (ej: 4, o 3,6)","text"],["minimo","Monto mínimo para esas cuotas ($, 0 = cualquier monto)","number"],["minimo2","Regla escalonada: mínimo para 2 cuotas sin interés ($, 0 = no aplica)","number"],["minimo23","Regla escalonada: mínimo para 2 y 3 cuotas sin interés ($, 0 = no aplica)","number"],["condiciones","Condiciones","textarea"]]},
   novedades:{titulo:"Novedades y avisos",nuevo:{titulo:"",texto:"",desde:"",hasta:"",arriba:false},
     campos:[["titulo","Título (opcional)","text"],["texto","Texto","textarea"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"],["arriba","Mostrar también en la barra negra de arriba","bool"]]},
   promociones:{titulo:"Promociones de productos",nuevo:{titulo:"Nueva promoción",porcentaje:0,detalle:"",condicion:"",combinable:"",dias:[],desde:"",hasta:""},
     campos:[["titulo","Nombre (ej: Bebidas, Productos sin TACC)","text"],["porcentaje","Descuento % (0 = sin porcentaje)","number"],["detalle","Detalle","textarea"],["condicion","Condición (ej: llevando 3 unidades)","text"],["combinable","¿Combinable con otras promos?","comb"],["dias","Días (ninguno = todos)","dias"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"]]},
-  medios:{titulo:"Medios de pago (cortar y cobrar)",nuevo:{id:"",nombre:"Nuevo medio",corte:"",cortePasos:"",posnet:"",posnetPasos:"",pasos:"",notas:""},
-    campos:[["nombre","Nombre del medio","text"],["corte","Se corta por (como figura en IntelliMarket)","text"],["cortePasos","Pasos para cortar en IntelliMarket (uno por renglón)","textarea"],["posnet","Se cobra con (posnet, terminal, QR o plataforma)","text"],["posnetPasos","Pasos para cobrar (uno por renglón)","textarea"],["pasos","Paso a paso general (texto anterior; podés pasarlo a los campos de arriba)","textarea"],["notas","Aviso importante","textarea"]]},
+  medios:{titulo:"Medios de pago",nuevo:{id:"",nombre:"Nuevo medio",corte:"",cortePasos:"",posnet:"",posnetPasos:"",variantes:"",pasos:"",notas:""},
+    campos:[["nombre","Nombre del medio","text"],["corte","Se corta por (como figura en IntelliMarket)","text"],["cortePasos","Pasos para cortar en IntelliMarket (uno por renglón)","textarea"],["posnet","Se cobra con (posnet, terminal, QR o plataforma)","text"],["posnetPasos","Pasos para cobrar (uno por renglón)","textarea"],["variantes","Opciones (tarjetas, marcas…): una por renglón → Nombre | Se corta por | Se cobra con | Nota. Ej: Visa | VISA CRÉDITO | Posnet Mercado Pago","textarea"],["pasos","Paso a paso general (texto anterior; podés pasarlo a los campos de arriba)","textarea"],["notas","Aviso importante","textarea"]]},
   planes:{titulo:"Planes, cuotas y coeficientes",nuevo:{nombre:"Nuevo plan",medios:[],cuotas:1,coef:1,notas:""},
     campos:[["nombre","Nombre","text"],["medios","Medios donde aplica","medios"],["cuotas","Cantidad de cuotas","number"],["coef","Coeficiente (ej. 1,0481 · 1 = sin recargo)","coef"],["notas","Notas","text"]]},
   encargados:{titulo:"Encargados y PIN",nuevo:{nombre:"Nuevo encargado",hash:""},
