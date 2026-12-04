@@ -1,0 +1,216 @@
+{
+ "ejemplo": false,
+ "empresa": "Supermercado Europa",
+ "sucursal": "Sucursal Maipú",
+ "actualizado": "2026-12-03",
+ "encargados": [
+  {
+   "nombre": "Encargado general",
+   "hash": "b430398de321e026"
+  }
+ ],
+ "actualizadoPor": "Encargado general",
+ "medios": [
+  {
+   "id": "efectivo",
+   "nombre": "Efectivo",
+   "pasos": "Ingresar los productos y presionar SUBTOTAL.\nElegir forma de pago EFECTIVO.\nIngresar el monto que entrega el cliente.\nEntregar el vuelto contándolo frente al cliente.",
+   "notas": "Billetes de $10.000 y $20.000: revisar marca de agua e hilo de seguridad."
+  },
+  {
+   "id": "debito",
+   "nombre": "Tarjeta de débito",
+   "pasos": "SUBTOTAL y elegir DÉBITO.\nCargar el monto en el posnet y pasar o acercar la tarjeta.\nEsperar APROBADO y entregar copia al cliente.\nAbrochar el cupón del comercio al ticket.",
+   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa."
+  },
+  {
+   "id": "credito",
+   "nombre": "Tarjeta de crédito",
+   "pasos": "SUBTOTAL y elegir CRÉDITO.\nPreguntar en cuántas cuotas y confirmar el recargo con la calculadora.\nCargar monto y cantidad de cuotas en el posnet.\nVerificar que la cantidad de cuotas del cupón coincida.\nHacer firmar si el posnet lo pide y guardar el cupón.",
+   "notas": "Si el cliente elige cuotas con recargo, informarle el total ANTES de pasar la tarjeta."
+  },
+  {
+   "id": "qr",
+   "nombre": "QR / Mercado Pago / MODO",
+   "pasos": "SUBTOTAL y elegir QR.\nMostrar el QR del posnet o del mostrador.\nEsperar a que el cliente pague y que aparezca la confirmación en el equipo.\nNo cerrar la venta solo con la pantalla del celular del cliente.",
+   "notas": "La confirmación válida es la del equipo de caja, no la captura del cliente."
+  },
+  {
+   "id": "fcuyo",
+   "nombre": "Financiaciones Cuyo",
+   "pasos": "SUBTOTAL y elegir FINANCIACIONES CUYO.\nIngresar a la plataforma de la financiera y cargar la operación.\nEsperar la aprobación y anotar el número de operación.\nCerrar la venta en caja con ese número.",
+   "notas": "Ejemplo: completar con el procedimiento real de la plataforma."
+  },
+  {
+   "id": "transfer",
+   "nombre": "Transferencia",
+   "pasos": "Solo si la empresa lo habilita.\nPasar alias/CBU de la empresa.\nVerificar acreditación con el encargado antes de entregar la mercadería.",
+   "notas": "Ejemplo: confirmar con el encargado si se acepta."
+  }
+ ],
+ "planes": [
+  {
+   "nombre": "1 pago",
+   "medios": [
+    "credito"
+   ],
+   "cuotas": 1,
+   "coef": 1,
+   "notas": "Visa / Master"
+  },
+  {
+   "nombre": "2 cuotas",
+   "medios": [
+    "credito"
+   ],
+   "cuotas": 2,
+   "coef": 1.0481,
+   "notas": "Visa / Master"
+  },
+  {
+   "nombre": "3 cuotas",
+   "medios": [
+    "credito"
+   ],
+   "cuotas": 3,
+   "coef": 1.0656,
+   "notas": "Visa / Master"
+  },
+  {
+   "nombre": "6 cuotas",
+   "medios": [
+    "credito"
+   ],
+   "cuotas": 6,
+   "coef": 1.119,
+   "notas": "Visa / Master"
+  },
+  {
+   "nombre": "9 cuotas",
+   "medios": [
+    "credito"
+   ],
+   "cuotas": 9,
+   "coef": 1.1865,
+   "notas": "Visa / Master"
+  },
+  {
+   "nombre": "12 cuotas",
+   "medios": [
+    "credito"
+   ],
+   "cuotas": 12,
+   "coef": 1.2493,
+   "notas": "Visa / Master"
+  }
+ ],
+ "cuotasSinInteres": [
+  {
+   "nombre": "Crédito Mercado Pago",
+   "dias": [
+    6,
+    0
+   ],
+   "minimo2": 50000,
+   "minimo23": 150000,
+   "condiciones": "Pagando con crédito de Mercado Pago."
+  }
+ ],
+ "descuentos": [
+  {
+   "titulo": "Jubilados",
+   "dias": [
+    1,
+    2
+   ],
+   "medios": [
+    "efectivo",
+    "debito"
+   ],
+   "porcentaje": 10,
+   "tope": 0,
+   "tipo": "caja",
+   "condiciones": "Productos que NO estén en oferta.\nPresentar credencial y DNI.\nEscanear QR."
+  },
+  {
+   "titulo": "Mercado Pago QR",
+   "dias": [
+    3
+   ],
+   "medios": [
+    "qr"
+   ],
+   "porcentaje": 10,
+   "minimo": 25000,
+   "tope": 50000,
+   "tipo": "reintegro",
+   "condiciones": ""
+  },
+  {
+   "titulo": "Financiaciones Cuyo",
+   "dias": [
+    1
+   ],
+   "medios": [
+    "fcuyo"
+   ],
+   "porcentaje": 10,
+   "tope": 0,
+   "tipo": "caja",
+   "condiciones": "Presentar limite consultado en recepción y DNI (antes de facturar).\nProductos que NO estén en oferta.\nRecepcionista termina la venta, entregar ticket junto con limite y DNI del cliente.\nIndicar si la totalidad del ticket se hace con Financiaciones Cuyo.",
+   "minimo": 100000
+  }
+ ],
+ "promociones": [
+  {
+   "titulo": "Bebidas",
+   "porcentaje": 10,
+   "detalle": "",
+   "condicion": "Llevando 3 unidades",
+   "combinable": "",
+   "dias": [
+    5
+   ],
+   "desde": "",
+   "hasta": ""
+  },
+  {
+   "titulo": "Productos sin TACC",
+   "porcentaje": 0,
+   "detalle": "Completar el porcentaje y las condiciones.",
+   "condicion": "",
+   "combinable": "",
+   "dias": [
+    2,
+    3
+   ],
+   "desde": "",
+   "hasta": ""
+  }
+ ],
+ "formularios": [
+  {
+   "nombre": "Cargar anulación",
+   "descripcion": "Cada vez que anulás o corregís un producto o un ticket.",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLScsvzZxv5K4Ssscb3kQmfVUELB3pmPl-l1DnpGA04QciQg7iQ/viewform"
+  },
+  {
+   "nombre": "Cargar costo financiero",
+   "descripcion": "Ventas en cuotas con recargo.",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLScuiB_FSzwoyxpjjSUN7Y9eauaffq-bpbVNaXQCKuk7jbY9Xw/viewform"
+  },
+  {
+   "nombre": "Departamento de Almacén",
+   "descripcion": "Faltantes, vencimientos y novedades de mercadería.",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSc8lTk9AUa9zSgXi3xKa3W6lhe0XbgPi3QSW7dAi7blDjOswA/viewform"
+  }
+ ],
+ "productos": [
+  {
+   "codigo": "7791813888406",
+   "nombre": "Pepsi Cola 500 ml",
+   "precio": 1090
+  }
+ ],
+ "novedades": []
+}

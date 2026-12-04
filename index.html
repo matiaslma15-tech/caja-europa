@@ -67,10 +67,30 @@ h2{font-family:var(--hd);font-size:17px;font-weight:700;color:var(--tx);margin:2
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:99px;min-height:44px;padding:10px 14px;font:inherit;font-size:14px;font-weight:500;white-space:nowrap}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--yel)}
-/* listas agrupadas (Hoy) */
-#listDtos,#listPromos{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-#listDtos .card,#listPromos .card{border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line2)}
-#listDtos .card:last-child,#listPromos .card:last-child{border-bottom:0}
+/* inicio y promociones */
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 10px}
+.sec h2{margin:0}
+.sec span{font-size:13px;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.pc2 .pv{align-self:flex-start;font-family:var(--hd);font-size:26px;font-weight:800;background:var(--yel);color:#0B0B0F;border-radius:12px;padding:7px 10px 6px;line-height:1;letter-spacing:-.02em}
+.pc2 .pv.txt{font-size:13px;letter-spacing:.08em;padding:8px 10px}
+.pc2 .pt{font-weight:700;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.pc2 .pd{font-size:14px;color:var(--mut);white-space:pre-line;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.02em;padding:4px 8px;border-radius:99px;background:var(--ac2);color:var(--tx)}
+.tag.ok{background:var(--ok2);color:var(--ok)} .tag.no{background:#FDE7E7;color:#A3000A} .tag.w{background:var(--warn2);color:var(--warn)}
+.nov{background:var(--ink);color:#fff;border-radius:18px;padding:15px 16px;margin-bottom:10px}
+.nov .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--yel)}
+.nov .h{font-family:var(--hd);font-size:18px;font-weight:700;margin-top:4px}
+.nov .d{font-size:15px;color:rgba(255,255,255,.8);margin-top:3px;white-space:pre-line;overflow-wrap:anywhere}
+.vacio{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:22px 16px;text-align:center;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:#0B0B0F}
+/* listas agrupadas */
+.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.grp .card{border:0;border-radius:0;margin:0;border-bottom:1px solid var(--line2)}
+.grp .card:last-child{border-bottom:0}
 .dto{display:flex;gap:14px;align-items:flex-start}
 .pct{flex:none;min-width:56px;text-align:center;font-family:var(--hd);font-size:18px;font-weight:800;color:#0B0B0F;background:var(--yel);border-radius:12px;padding:8px 6px 6px;line-height:1}
 .pct small{display:block;font-family:Inter,sans-serif;font-size:9px;font-weight:800;letter-spacing:.06em;margin-top:4px}
@@ -157,11 +177,12 @@ input.big::placeholder{color:rgba(255,255,255,.35)}
 #scan .torch{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.88);font-size:22px;display:none}
 /* navegación */
 nav#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav#tabs button{flex:1;border:0;background:none;color:var(--mut);min-height:56px;font:inherit;font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px}
+nav#tabs button{flex:1;min-width:0;border:0;background:none;color:var(--mut);min-height:56px;font:inherit;font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px}
 nav#tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav#tabs button.on{color:var(--tx);font-weight:700}
 nav#tabs button::after{content:"";width:18px;height:3px;border-radius:3px;background:transparent}
 nav#tabs button.on::after{background:var(--yel)}
+@media (max-width:360px){nav#tabs button{font-size:9.5px;letter-spacing:-.01em}}
 /* editor */
 #ed{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow:auto}
 #ed.on{display:block}
@@ -200,15 +221,13 @@ nav#tabs button.on::after{background:var(--yel)}
   <div id="ejemplo" class="banner" style="display:none">⚠ Datos de ejemplo. El encargado los reemplaza desde ⚙ antes de repartir el archivo.</div>
 
   <div id="instalar" class="card" style="display:none"></div>
-  <section class="view on" id="v-hoy">
-    <div id="hero"></div>
-    <div class="qa" id="qa"></div>
-    <h2 id="hDtos">Descuentos</h2>
+  <section class="view on" id="v-inicio">
+    <div id="inicio"></div>
+  </section>
+
+  <section class="view" id="v-promos">
     <div class="chips" id="dayChips"></div>
-    <div id="listDtos" style="margin-top:8px"></div>
-    <div id="listSI"></div>
-    <h2>Promociones vigentes</h2>
-    <div id="listPromos"></div>
+    <div id="promosDia"></div>
   </section>
 
   <section class="view" id="v-cobrar">
@@ -246,10 +265,11 @@ nav#tabs button.on::after{background:var(--yel)}
 </main>
 
 <nav id="tabs">
-  <button data-v="hoy" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Hoy</button>
-  <button data-v="cobrar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19M6.5 14.5h4"></path></svg>Cobrar</button>
+  <button data-v="inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"></path></svg>Inicio</button>
+  <button data-v="promos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0z"></path><circle cx="8" cy="8" r="1.4"></circle></svg>Promos</button>
   <button data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path></svg>Cuotas</button>
   <button data-v="precio" id="navPrecio" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M12 8v8M16 8v8"></path></svg>Precios</button>
+  <button data-v="cobrar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19M6.5 14.5h4"></path></svg>Cobrar</button>
   <button data-v="forms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4"></path></svg>Formularios</button>
 </nav>
 
@@ -257,7 +277,7 @@ nav#tabs button.on::after{background:var(--yel)}
   <header><div class="row"><h1 style="flex:1">Modo encargado</h1><button class="iconbtn" id="edClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></header>
   <main id="edMain" style="padding-bottom:20px"></main>
   <div class="edbar" id="edBar" style="display:none">
-    <button class="btn" id="edDownload">⬇ Descargar archivo actualizado</button>
+    <button class="btn" id="edDownload">⬇ Descargar datos</button>
   </div>
 </div>
 
@@ -429,7 +449,33 @@ nav#tabs button.on::after{background:var(--yel)}
    "minimo": 100000
   }
  ],
- "promociones": [],
+ "promociones": [
+  {
+   "titulo": "Bebidas",
+   "porcentaje": 10,
+   "detalle": "",
+   "condicion": "Llevando 3 unidades",
+   "combinable": "",
+   "dias": [
+    5
+   ],
+   "desde": "",
+   "hasta": ""
+  },
+  {
+   "titulo": "Productos sin TACC",
+   "porcentaje": 0,
+   "detalle": "Completar el porcentaje y las condiciones.",
+   "condicion": "",
+   "combinable": "",
+   "dias": [
+    2,
+    3
+   ],
+   "desde": "",
+   "hasta": ""
+  }
+ ],
  "formularios": [
   {
    "nombre": "Cargar anulación",
@@ -446,7 +492,15 @@ nav#tabs button.on::after{background:var(--yel)}
    "descripcion": "Faltantes, vencimientos y novedades de mercadería.",
    "url": "https://docs.google.com/forms/d/e/1FAIpQLSc8lTk9AUa9zSgXi3xKa3W6lhe0XbgPi3QSW7dAi7blDjOswA/viewform"
   }
- ]
+ ],
+ "productos": [
+  {
+   "codigo": "7791813888406",
+   "nombre": "Pepsi Cola 500 ml",
+   "precio": 1090
+  }
+ ],
+ "novedades": []
 }
 </script>
 
@@ -455,12 +509,19 @@ nav#tabs button.on::after{background:var(--yel)}
 "use strict";
 var ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 var D = JSON.parse(document.getElementById("datos").textContent);
+function prepararDatos(x){
+  (x.descuentos||[]).forEach(function(d){ if(!Array.isArray(d.medios)){ d.medios = d.medio ? [d.medio] : []; } delete d.medio; });
+  (x.planes||[]).forEach(function(p){ if(p.coef==null){ p.coef = 1 + (+p.recargo||0)/100; } delete p.recargo; });
+  ["descuentos","planes","medios","promociones","formularios","encargados","cuotasSinInteres","productos","novedades"].forEach(function(k){ if(!Array.isArray(x[k])) x[k]=[]; });
+  if(Array.isArray(x.avisos)){ x.avisos.forEach(function(a){ if(a.texto) x.novedades.push({titulo:"",texto:a.texto,desde:a.desde||"",hasta:a.hasta||"",arriba:true}); }); delete x.avisos; }
+  return x;
+}
+prepararDatos(D);
 function migrar(x){(x.descuentos||[]).forEach(function(d){ if(!Array.isArray(d.medios)){ d.medios = d.medio ? [d.medio] : []; } delete d.medio; }); return x;}
 migrar(D);
 function migrarPlanes(x){(x.planes||[]).forEach(function(p){ if(p.coef==null){ p.coef = 1 + (+p.recargo||0)/100; } delete p.recargo; }); return x;}
 migrarPlanes(D);
 if(!Array.isArray(D.cuotasSinInteres)) D.cuotasSinInteres=[];
-if(!Array.isArray(D.avisos)) D.avisos=[];
 var tabCalc = -1; // -1 = Visa/Master, n = beneficio
 function coefTxt(c){return (+c).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:4})}
 function pctTxt(c){var v=((+c||1)-1)*100; return (v>0?"+":"")+v.toLocaleString("es-AR",{maximumFractionDigits:2})+"%"}
@@ -469,7 +530,7 @@ function aplicaA(d,id){return !d.medios || !d.medios.length || d.medios.indexOf(
 function mediosTexto(d){return (d.medios&&d.medios.length) ? d.medios.map(medioNombre).join(", ") : "Cualquier medio de pago"}
 var WEB = /^https?:$/.test(location.protocol);
 var SITE_URL = "https://matiaslma15-tech.github.io/caja-europa/";
-var EN_DEMO = /\/demo\/?/.test(location.pathname);
+var EN_DEMO = false;
 var REPO_UP = "https://github.com/matiaslma15-tech/caja-europa/upload/main" + (EN_DEMO ? "/demo" : "");
 var DRAFT_KEY = "cajaguia_borrador";
 var DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -497,13 +558,13 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTime
 
 /* ---------- header / red ---------- */
 var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-var VISTA="hoy";
-var TITULOS={cobrar:"Cómo cobrar",calc:"Cuotas con crédito",precio:"Consultar precio",forms:"Formularios"};
-function tituloVista(){ var d=new Date(); $("hTitle").textContent = VISTA==="hoy" ? DIAS_L[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()] : TITULOS[VISTA]; }
+var VISTA="inicio";
+var TITULOS={promos:"Promociones",cobrar:"Cómo cobrar",calc:"Cuotas con crédito",precio:"Consultar precio",forms:"Formularios"};
+function tituloVista(){ var d=new Date(); $("hTitle").textContent = VISTA==="inicio" ? DIAS_L[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()] : TITULOS[VISTA]; }
 function renderHeader(){
   tituloVista();
   $("hSub").textContent = "· " + D.sucursal;
-  var hoy=todayISO(), av=(D.avisos||[]).filter(function(a){return a.texto && (!a.desde||a.desde<=hoy) && (!a.hasta||a.hasta>=hoy)}).map(function(a){return a.texto});
+  var av=novedadesActivas().filter(function(a){return a.arriba}).map(function(a){return (a.titulo?a.titulo+": ":"")+a.texto});
   $("avisoTop").hidden = !av.length; $("avisoTop").textContent = av.join("  ·  ");
   $("ejemplo").style.display = D.ejemplo ? "block" : "none";
 }
@@ -526,66 +587,68 @@ document.querySelectorAll("nav#tabs button").forEach(function(b){b.onclick=funct
 
 /* ---------- HOY ---------- */
 var ICQA={scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M12 8v8M16 8v8"></path>',calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path>',cobrar:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19M6.5 14.5h4"></path>',forms:'<path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4"></path>'};
-function renderHero(){
-  var si=D.cuotasSinInteres.filter(beneficioActivo)[0], h="";
+function vigente(x){ var h=todayISO(); return (!x.desde||x.desde<=h)&&(!x.hasta||x.hasta>=h); }
+function novedadesActivas(){ return D.novedades.filter(function(n){return (n.texto||n.titulo)&&vigente(n)}); }
+function promosDia(dia){ return D.promociones.filter(function(p){ return vigente(p) && (!p.dias||!p.dias.length||p.dias.indexOf(dia)>=0); }); }
+function dtosDia(dia){ return D.descuentos.filter(function(d){ return (d.dias||[]).indexOf(dia)>=0; }); }
+function siDia(dia){ return D.cuotasSinInteres.filter(function(b){ return (b.dias||[]).indexOf(dia)>=0; }); }
+function fecha(f){ return f ? f.split("-").reverse().slice(0,2).join("/") : ""; }
+function cardPromo(p){
+  var tg=[];
+  if(p.condicion) tg.push('<span class="tag w">'+esc(p.condicion)+'</span>');
+  if(p.combinable==="si") tg.push('<span class="tag ok">Combinable</span>'); else if(p.combinable==="no") tg.push('<span class="tag no">No combinable</span>');
+  if(p.hasta) tg.push('<span class="tag">Hasta '+fecha(p.hasta)+'</span>');
+  return '<div class="pc2">'+(+p.porcentaje>0?'<div class="pv">'+esc(p.porcentaje)+'%</div>':'<div class="pv txt">PROMO</div>')+
+    '<div class="pt">'+esc(p.titulo)+'</div>'+(p.detalle?'<div class="pd">'+esc(p.detalle)+'</div>':'')+(tg.length?'<div class="tags">'+tg.join("")+'</div>':'')+'</div>';
+}
+function cardDto(d){
+  var tg=[ d.tipo==="reintegro" ? '<span class="tag w">Reintegro · no se descuenta</span>' : '<span class="tag ok">En caja</span>' ];
+  if(+d.minimo>0) tg.push('<span class="tag">Desde '+money0(d.minimo)+'</span>');
+  if(+d.tope>0) tg.push('<span class="tag">Tope '+money0(d.tope)+'</span>');
+  return '<div class="pc2"><div class="pv">'+esc(d.porcentaje)+'%</div><div class="pt">'+esc(d.titulo)+'</div><div class="pd">'+esc(mediosTexto(d))+'</div><div class="tags">'+tg.join("")+'</div>'+
+    (d.condiciones?'<div class="pd" style="font-size:13px">'+esc(d.condiciones)+'</div>':'')+'</div>';
+}
+function cardSI(b){
+  var r=[]; if(+b.minimo2>0) r.push('2 cuotas desde '+money0(b.minimo2)); if(+b.minimo23>0) r.push('2 y 3 cuotas desde '+money0(b.minimo23));
+  return '<div class="pc2"><div class="pv">0%</div><div class="pt">'+esc(b.nombre)+'</div><div class="pd">'+esc(r.join("\n"))+'</div>'+
+    '<button class="btn small sec" data-si="'+D.cuotasSinInteres.indexOf(b)+'">Ver cuotas</button></div>';
+}
+function seccion(titulo, n, html){ return '<div class="sec"><h2>'+titulo+'</h2>'+(n?'<span>'+n+'</span>':'')+'</div><div class="pgrid">'+html+'</div>'; }
+function enlazarSI(root){ root.querySelectorAll("[data-si]").forEach(function(x){x.onclick=function(){tabCalc=+x.dataset.si;fillCalcSelects();show("calc");$("cMonto").focus()}}); }
+var ICQA={scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M12 8v8M16 8v8"></path>',calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path>',forms:'<path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4"></path>',promos:'<path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0z"></path><circle cx="8" cy="8" r="1.4"></circle>'};
+function renderInicio(){
+  var h="";
+  novedadesActivas().forEach(function(n){ h+='<div class="nov"><div class="k">NOVEDAD'+(n.desde?' · '+fecha(n.desde):'')+'</div>'+(n.titulo?'<div class="h">'+esc(n.titulo)+'</div>':'')+(n.texto?'<div class="d">'+esc(n.texto)+'</div>':'')+'</div>'; });
+  var si=D.cuotasSinInteres.filter(beneficioActivo)[0], dsH=dtosDia(hoyIdx).slice().sort(function(a,b){return (+b.porcentaje||0)-(+a.porcentaje||0)}), prH=promosDia(hoyIdx);
   if(si){
     var txt = +si.minimo23>0 ? "2 y 3 cuotas sin interés desde "+money0(si.minimo23) : "2 cuotas sin interés desde "+money0(si.minimo2);
-    h='<button class="hero" id="heroBtn" data-si="'+D.cuotasSinInteres.indexOf(si)+'"><div><div class="k">BENEFICIO DE HOY</div><div class="h">'+esc(si.nombre)+'</div><div class="d">'+esc(txt)+'</div></div><div class="big">0%</div></button>';
-  } else {
-    var ds=D.descuentos.filter(function(d){return (d.dias||[]).indexOf(hoyIdx)>=0}).sort(function(a,b){return (+b.porcentaje||0)-(+a.porcentaje||0)});
-    if(ds.length){ var d=ds[0];
-      var txt2=(d.tipo==="reintegro"?"Reintegro del banco":"Descuento en caja")+(+d.minimo>0?" desde "+money0(d.minimo):"")+" · "+mediosTexto(d);
-      h='<div class="hero"><div><div class="k">BENEFICIO DESTACADO</div><div class="h">'+esc(d.titulo)+'</div><div class="d">'+esc(txt2)+'</div></div><div class="big">'+esc(d.porcentaje)+'%</div></div>';
-    }
+    h+='<button class="hero" id="heroBtn" data-si="'+D.cuotasSinInteres.indexOf(si)+'"><div><div class="k">BENEFICIO DE HOY</div><div class="h">'+esc(si.nombre)+'</div><div class="d">'+esc(txt)+'</div></div><div class="big">0%</div></button>';
+  } else if(dsH.length){ var d=dsH[0];
+    h+='<div class="hero"><div><div class="k">BENEFICIO DESTACADO</div><div class="h">'+esc(d.titulo)+'</div><div class="d">'+esc((d.tipo==="reintegro"?"Reintegro del banco":"Descuento en caja")+(+d.minimo>0?" desde "+money0(d.minimo):"")+" · "+mediosTexto(d))+'</div></div><div class="big">'+esc(d.porcentaje)+'%</div></div>';
   }
-  $("hero").innerHTML=h;
-  if($("heroBtn")) $("heroBtn").onclick=function(){ tabCalc=+this.dataset.si; fillCalcSelects(); show("calc"); $("cMonto").focus(); };
+  if(prH.length) h+=seccion("Promociones de hoy", prH.length+(prH.length===1?" activa":" activas"), prH.map(cardPromo).join(""));
+  if(dtosDia(hoyIdx).length) h+=seccion("Con medios de pago", "", dtosDia(hoyIdx).map(cardDto).join(""));
+  var sis=siDia(hoyIdx); if(sis.length) h+=seccion("Cuotas sin interés", "", sis.map(cardSI).join(""));
+  if(!prH.length && !dtosDia(hoyIdx).length && !sis.length) h+='<div class="vacio" style="margin-top:4px">Hoy no hay promociones cargadas.</div>';
   var qa=[];
   if(catalogo().length) qa.push(["precio","Escanear","scan",true]);
-  qa.push(["calc","Cuotas","calc"],["cobrar","Cobrar","cobrar"],["forms","Formularios","forms"]);
-  $("qa").style.gridTemplateColumns="repeat("+qa.length+",minmax(0,1fr))";
-  $("qa").innerHTML=qa.map(function(q){return '<button data-go="'+q[0]+'"><span class="ic'+(q[3]?' y':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICQA[q[2]]+'</svg></span>'+q[1]+'</button>'}).join("");
-  $("qa").querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){ var v=b.dataset.go; if(v==="calc"){tabCalc=-1;fillCalcSelects();} show(v); }});
+  qa.push(["calc","Cuotas","calc"],["promos","Semana","promos"],["forms","Formularios","forms"]);
+  h+='<div class="sec"><h2>Accesos rápidos</h2></div><div class="qa" style="grid-template-columns:repeat('+qa.length+',minmax(0,1fr))">'+qa.map(function(q){return '<button data-go="'+q[0]+'"><span class="ic'+(q[3]?' y':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICQA[q[2]]+'</svg></span>'+q[1]+'</button>'}).join("")+'</div>';
+  $("inicio").innerHTML=h;
+  if($("heroBtn")) $("heroBtn").onclick=function(){ tabCalc=+this.dataset.si; fillCalcSelects(); show("calc"); $("cMonto").focus(); };
+  enlazarSI($("inicio"));
+  $("inicio").querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){ var v=b.dataset.go; if(v==="calc"){tabCalc=-1;fillCalcSelects();} if(v==="promos"){diaSel=hoyIdx;renderPromos();} show(v); }});
 }
-function renderHoy(){
-  $("dayChips").innerHTML = ORDEN.map(function(i){
-    return '<button class="chip'+(i===diaSel?' on':'')+'" data-d="'+i+'">'+DIAS[i]+(i===hoyIdx?' · hoy':'')+'</button>';
-  }).join("");
-  $("dayChips").querySelectorAll(".chip").forEach(function(c){c.onclick=function(){diaSel=+c.dataset.d;renderHoy()}});
-  $("hDtos").textContent = diaSel===hoyIdx ? "Descuentos de hoy" : "Descuentos del " + DIAS_L[diaSel].toLowerCase();
-  renderHero();
-  var ds = D.descuentos.map(function(d,i){return [d,i]}).filter(function(x){return (x[0].dias||[]).indexOf(diaSel)>=0});
-  $("listDtos").innerHTML = ds.length ? ds.map(function(x){
-    var d=x[0];
-    var tipo = d.tipo==="reintegro"
-      ? '<span class="badge b-reint">Reintegro del banco · NO se descuenta en caja</span>'
-      : '<span class="badge b-caja">Se descuenta en caja</span>';
-    return '<div class="card"><div class="dto"><div class="pct">'+esc(d.porcentaje)+'%<small>'+(d.tipo==="reintegro"?"REINTEGRO":"DESC.")+'</small></div><div style="flex:1">'+
-      '<p class="t">'+esc(d.titulo)+'</p><div class="m">'+esc(mediosTexto(d))+(+d.minimo>0?' · desde '+money0(d.minimo):'')+(d.tope>0?' · tope '+money0(d.tope):' · sin tope')+'</div>'+
-      tipo+(d.condiciones?'<div class="m" style="margin-top:6px;white-space:pre-line">'+esc(d.condiciones)+'</div>':'')+'</div></div></div>';
-  }).join("") : '<div class="card empty">Sin descuentos cargados para este día.</div>';
-  $("listDtos").querySelectorAll("[data-calc]").forEach(function(b){b.onclick=function(){abrirCalcCon(+b.dataset.calc)}});
-
-  var bsd = D.cuotasSinInteres.filter(function(b){return (b.dias||[]).indexOf(diaSel)>=0});
-  $("listSI").innerHTML = bsd.length ? '<h2>Cuotas sin interés</h2>'+bsd.map(function(b){
-    var r=[]; if(+b.minimo2>0) r.push('<b>2 cuotas</b> sin interés desde '+money0(b.minimo2)); if(+b.minimo23>0) r.push('<b>2 y 3 cuotas</b> sin interés desde '+money0(b.minimo23));
-    return '<div class="card"><div class="dto"><div class="pct">0%<small>INTERÉS</small></div><div style="flex:1"><p class="t">'+esc(b.nombre)+'</p><div class="m">'+r.join('<br>')+'</div>'+
-      (b.condiciones?'<div class="m" style="margin-top:6px;white-space:pre-line">'+esc(b.condiciones)+'</div>':'')+
-      '<div style="margin-top:10px"><button class="btn small sec" data-si="'+D.cuotasSinInteres.indexOf(b)+'">🧮 Ver cuotas</button></div></div></div></div>';
-  }).join("") : "";
-  $("listSI").querySelectorAll("[data-si]").forEach(function(x){x.onclick=function(){tabCalc=+x.dataset.si;fillCalcSelects();show("calc");$("cMonto").focus()}});
-  var hoy = todayISO();
-  var ps = D.promociones.filter(function(p){
-    var okF = (!p.desde || p.desde<=hoy) && (!p.hasta || p.hasta>=hoy);
-    var okD = !p.dias || !p.dias.length || p.dias.indexOf(diaSel)>=0;
-    return okF && okD;
-  });
-  $("listPromos").innerHTML = ps.length ? ps.map(function(p){
-    var h = p.hasta ? p.hasta.split("-").reverse().join("/") : "";
-    return '<div class="card"><p class="t">'+esc(p.titulo)+'</p><div class="m">'+esc(p.detalle)+'</div>'+(h?'<span class="badge b-gen">Hasta el '+h+'</span>':'')+'</div>';
-  }).join("") : '<div class="card empty">No hay promociones vigentes.</div>';
+function renderPromos(){
+  $("dayChips").innerHTML = ORDEN.map(function(i){ return '<button class="chip'+(i===diaSel?' on':'')+'" data-d="'+i+'">'+DIAS[i]+(i===hoyIdx?' · hoy':'')+'</button>'; }).join("");
+  $("dayChips").querySelectorAll(".chip").forEach(function(c){c.onclick=function(){diaSel=+c.dataset.d;renderPromos()}});
+  var dl = diaSel===hoyIdx ? "de hoy" : "del "+DIAS_L[diaSel].toLowerCase();
+  var pr=promosDia(diaSel), ds=dtosDia(diaSel), si=siDia(diaSel), h="";
+  h+= pr.length ? seccion("Promociones "+dl, pr.length, pr.map(cardPromo).join("")) : '<div class="sec"><h2>Promociones '+dl+'</h2></div><div class="vacio">Sin promociones de productos.</div>';
+  h+= ds.length ? seccion("Con medios de pago", ds.length, ds.map(cardDto).join("")) : '<div class="sec"><h2>Con medios de pago</h2></div><div class="vacio">Sin descuentos por medio de pago.</div>';
+  if(si.length) h+=seccion("Cuotas sin interés", "", si.map(cardSI).join(""));
+  $("promosDia").innerHTML=h; enlazarSI($("promosDia"));
 }
-
 /* ---------- COBRAR ---------- */
 function renderCobrar(){
   var q = ($("qCobrar").value||"").toLowerCase();
@@ -854,7 +917,7 @@ $("btnScan").onclick=function(){ audioInit(); abrirScan(function(code){ $("qPrec
 $("btnMudo").onclick=function(){ MUDO=!MUDO; try{localStorage.setItem("caja_mudo",MUDO?"1":"0")}catch(e){} pintarMudo(); if(!MUDO) sonido(true); };
 pintarMudo();
 
-function renderAll(){renderHeader();renderNet();renderHoy();renderCobrar();fillCalcSelects();renderForms();renderPrecio();if(EN_DEMO&&!$("demoBar")){var d=document.createElement("div");d.id="demoBar";d.className="demo";d.textContent="DEMO · PRECIOS DE PRUEBA";document.body.insertBefore(d,document.body.firstChild);}}
+function renderAll(){renderHeader();renderNet();renderInicio();renderPromos();renderCobrar();fillCalcSelects();renderForms();renderPrecio()}
 
 /* ---------- MODO ENCARGADO ---------- */
 var SCHEMAS = {
@@ -862,10 +925,10 @@ var SCHEMAS = {
     campos:[["titulo","Nombre","text"],["dias","Días","dias"],["medios","Medios de pago (ninguno marcado = cualquiera)","medios"],["porcentaje","Porcentaje %","number"],["minimo","Compra mínima en $ (0 = sin mínimo)","number"],["tope","Tope en $ (0 = sin tope)","number"],["tipo","Tipo","tipo"],["condiciones","Condiciones","textarea"]]},
   cuotasSinInteres:{titulo:"Cuotas sin interés (Mercado Pago, etc.)",nuevo:{nombre:"Nuevo beneficio",dias:[6,0],minimo2:0,minimo23:0,condiciones:""},
     campos:[["nombre","Nombre (pestaña de la calculadora)","text"],["dias","Días que aplica","dias"],["minimo2","Monto mínimo para 2 cuotas sin interés ($, 0 = no aplica)","number"],["minimo23","Monto mínimo para 2 y 3 cuotas sin interés ($, 0 = no aplica)","number"],["condiciones","Condiciones","textarea"]]},
-  avisos:{titulo:"Avisos (barra superior)",nuevo:{texto:"",desde:"",hasta:""},
-    campos:[["texto","Texto del aviso","text"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"]]},
-  promociones:{titulo:"Promociones",nuevo:{titulo:"Nueva promoción",detalle:"",desde:"",hasta:"",dias:[]},
-    campos:[["titulo","Nombre","text"],["detalle","Detalle","textarea"],["desde","Desde","date"],["hasta","Hasta","date"],["dias","Solo estos días (vacío = todos)","dias"]]},
+  novedades:{titulo:"Novedades y avisos",nuevo:{titulo:"",texto:"",desde:"",hasta:"",arriba:false},
+    campos:[["titulo","Título (opcional)","text"],["texto","Texto","textarea"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"],["arriba","Mostrar también en la barra negra de arriba","bool"]]},
+  promociones:{titulo:"Promociones de productos",nuevo:{titulo:"Nueva promoción",porcentaje:0,detalle:"",condicion:"",combinable:"",dias:[],desde:"",hasta:""},
+    campos:[["titulo","Nombre (ej: Bebidas, Productos sin TACC)","text"],["porcentaje","Descuento % (0 = sin porcentaje)","number"],["detalle","Detalle","textarea"],["condicion","Condición (ej: llevando 3 unidades)","text"],["combinable","¿Combinable con otras promos?","comb"],["dias","Días (ninguno = todos)","dias"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"]]},
   medios:{titulo:"Medios de pago y cómo cobrar",nuevo:{id:"",nombre:"Nuevo medio",pasos:"",notas:""},
     campos:[["nombre","Nombre","text"],["pasos","Pasos para cobrar (uno por renglón)","textarea"],["notas","Aviso importante","textarea"]]},
   planes:{titulo:"Planes, cuotas y coeficientes",nuevo:{nombre:"Nuevo plan",medios:[],cuotas:1,coef:1,notas:""},
@@ -910,8 +973,8 @@ function edHome(){
       return '<button class="btn ghost block" style="margin-bottom:8px;justify-content:space-between" data-sec="'+k+'"><span>'+SCHEMAS[k].titulo+'</span><span>'+D[k].length+' ›</span></button>';
     }).join("")+
     '<div class="edcard"><p class="t">Link de la app para los cajeros</p><p class="m" style="word-break:break-all">'+SITE_URL+'</p><div class="edrow"><button class="btn small" id="shareApp" style="flex:1">Compartir link</button></div></div>'+
-    '<div class="edcard"><p class="t">Cómo actualizar a los cajeros</p><ol class="steps"><li>Cambiá lo que haga falta en cada sección.</li><li>Tocá <b>⬇ Descargar archivo actualizado</b>.</li>'+(WEB?'<li>Abrí <a href="'+REPO_UP+'" target="_blank" rel="noopener"><b>este link para subir</b></a> (con tu cuenta de GitHub), arrastrá el <b>index.html</b> que se descargó y tocá <b>Commit changes</b>.</li><li><b>Importante:</b> el archivo tiene que llamarse exactamente <b>index.html</b>. Si se descargó como <i>index (1).html</i>, cambiale el nombre antes de subirlo (o borrá los index viejos de Descargas antes de descargar).</li><li>En 1 o 2 minutos todos los cajeros reciben la versión nueva solos, la próxima vez que abren la app con señal.</li>':'<li>Mandá ese archivo al grupo de WhatsApp de cajeros. Cada uno lo abre y lo guarda; reemplaza al anterior.</li>')+'</ol></div>';
-  if(hasDraft) $("useDraft").onclick=function(){D=migrarPlanes(migrar(dr)); if(!Array.isArray(D.cuotasSinInteres)) D.cuotasSinInteres=[]; if(!Array.isArray(D.avisos)) D.avisos=[];renderAll();edHome();toast("Cambios recuperados")};
+    '<div class="edcard"><p class="t">Cómo actualizar a los cajeros</p><ol class="steps"><li>Cambiá lo que haga falta en cada sección.</li><li>Tocá <b>⬇ Descargar datos</b>. Se baja un archivo <b>datos.json</b> (solo la información, el diseño no se toca).</li>'+(WEB?'<li>Abrí <a href="'+REPO_UP+'" target="_blank" rel="noopener"><b>este link para subir</b></a> (con tu cuenta de GitHub), arrastrá el <b>datos.json</b> y tocá <b>Commit changes</b>.</li><li><b>Importante:</b> tiene que llamarse exactamente <b>datos.json</b>. Si se descargó como <i>datos (1).json</i>, cambiale el nombre antes de subirlo.</li><li>En 1 o 2 minutos todos los cajeros reciben la versión nueva solos, la próxima vez que abren la app con señal.</li>':'<li>Mandá ese archivo al grupo de WhatsApp de cajeros. Cada uno lo abre y lo guarda; reemplaza al anterior.</li>')+'</ol></div>';
+  if(hasDraft) $("useDraft").onclick=function(){D=prepararDatos(dr);renderAll();edHome();toast("Cambios recuperados")};
   $("edMain").querySelectorAll("[data-g]").forEach(function(i){i.oninput=function(){D[i.dataset.g]=i.value;saveDraft()}});
   $("edMain").querySelectorAll("[data-sec]").forEach(function(b){b.onclick=function(){edList(b.dataset.sec)}});
   $("shareApp").onclick=function(){
@@ -931,6 +994,8 @@ function fieldHTML(k,idx,c,it){
   if(t==="dias") return h+'<div class="days">'+ORDEN.map(function(d){return '<label><input type="checkbox" data-dia="'+d+'" '+a+((v||[]).indexOf(d)>=0?" checked":"")+'>'+DIAS[d]+'</label>'}).join("")+'</div>';
   if(t==="coef") return h+'<input inputmode="decimal" data-coef="1" '+a+' value="'+esc(coefTxt(v))+'"><div class="m" style="margin-top:4px">Equivale a '+pctTxt(v)+' sobre el total</div>';
   if(t==="pin") return h+'<input type="password" inputmode="numeric" autocomplete="new-password" data-pin="1" '+a+' placeholder="'+(v?'•••• (dejar vacío para no cambiarlo)':'Asignar PIN')+'">'+(v?'<div class="m" style="margin-top:4px">✔ Tiene PIN asignado</div>':'<div class="m" style="margin-top:4px;color:#c62828">Sin PIN: no va a poder entrar</div>');
+  if(t==="bool") return '<label class="chk" style="margin-top:10px"><input type="checkbox" data-bool="1" '+a+(v?" checked":"")+'>'+esc(lab)+'</label>';
+  if(t==="comb") return h+'<select '+a+'><option value=""'+(!v?" selected":"")+'>No aclarar</option><option value="si"'+(v==="si"?" selected":"")+'>Sí, combinable</option><option value="no"'+(v==="no"?" selected":"")+'>No combinable</option></select>';
   if(t==="codigo") return h+'<div style="display:flex;gap:8px"><input inputmode="numeric" '+a+' value="'+esc(v)+'" style="flex:1"><button class="btn small" data-scanf="'+idx+'" type="button">📷</button></div>';
   if(t==="medios") return h+'<div class="days">'+D.medios.map(function(m){return '<label><input type="checkbox" data-med="'+esc(m.id)+'" '+a+((v||[]).indexOf(m.id)>=0?" checked":"")+'>'+esc(m.nombre)+'</label>'}).join("")+'</div>';
   return h+'<input '+a+' value="'+esc(v)+'">';
@@ -962,6 +1027,7 @@ function edList(k){
       if(el.dataset.pin!=null){ var pv=el.value.replace(/\D/g,""); if(pv.length>=4){ it[key]=hashPin(pv); var nx=el.nextElementSibling; if(nx){nx.textContent="✔ PIN listo (se guarda cifrado)";nx.style.color="";} } saveDraft(); return; }
       if(el.dataset.dia!=null){ var s=it[key]||[], d=+el.dataset.dia; it[key]= el.checked ? s.concat([d]).filter(function(x,j,a){return a.indexOf(x)===j}) : s.filter(function(x){return x!==d}); }
       else if(el.dataset.med!=null){ var s2=it[key]||[], m=el.dataset.med; it[key]= el.checked ? s2.concat([m]).filter(function(x,j,a){return a.indexOf(x)===j}) : s2.filter(function(x){return x!==m}); }
+      else if(el.dataset.bool!=null){ it[key]=el.checked; }
       else if(el.type==="number"){ it[key]= el.value===""?0:parseFloat(el.value); }
       else it[key]=el.value;
       saveDraft();
@@ -980,13 +1046,12 @@ $("edDownload").onclick = function(){
   if(hs.some(function(x,i){return hs.indexOf(x)!==i})){ toast("Dos encargados tienen el mismo PIN"); edList("encargados"); return; }
   D.actualizadoPor = edUser;
   D.ejemplo=false; D.actualizado=todayISO();
-  var json = JSON.stringify(D,null,1).replace(/</g,"\\u003c");
-  var html = ORIGINAL.replace(/(<script id="datos" type="application\/json">)[\s\S]*?(<\/script>)/, function(_,a,b){return a+"\n"+json+"\n"+b});
-  var blob = new Blob([html],{type:"text/html"});
+  var json = JSON.stringify(D,null,1);
+  var blob = new Blob([json],{type:"application/json"});
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-  a.download= WEB ? "index.html" : "Caja "+D.empresa.replace(/[^\w\sáéíóúñÁÉÍÓÚÑ-]/g,"")+" "+D.actualizado+".html";
+  a.download="datos.json";
   document.body.appendChild(a); a.click(); a.remove();
-  clearDraft(); renderAll(); toast(WEB?"Listo. Ahora subilo con el link de las instrucciones.":"Archivo descargado. Mandalo al grupo de cajeros.");
+  clearDraft(); renderAll(); toast("Listo. Ahora subí datos.json con el link de las instrucciones.");
 };
 
 /* ---------- APP INSTALABLE ---------- */
@@ -1011,6 +1076,13 @@ if(WEB && "serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js
 })();
 
 renderAll();
+if(WEB){
+  fetch("datos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j || $("ed").classList.contains("on")) return;
+    if(JSON.stringify(j)===JSON.stringify(D)) return;
+    D=prepararDatos(j); renderAll();
+  }).catch(function(){});
+}
 })();
 </script>
 </body>
