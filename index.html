@@ -733,20 +733,20 @@ var I_POS='<rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M
 function renderCobrar(){
   var q = ($("qCobrar").value||"").toLowerCase();
   var ms = D.medios.filter(function(m){return !q || [m.nombre,m.corte,m.posnet,m.pasos,m.cortePasos,m.posnetPasos].join(" ").toLowerCase().indexOf(q)>=0});
-  var res = '<div class="sec" style="margin-top:6px"><h2>Resumen rápido</h2><span>Tocá para ver el detalle</span></div><div class="cres"><div class="chead"><span>Medio</span><span>Corte</span><span>Cobro</span></div>'+
-    ms.map(function(m){ return '<button class="crow" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cv"><small>Corte</small>'+(m.corte?'<b class="chipk">'+esc(m.corte)+'</b>':'<i>—</i>')+'</span><span class="cv"><small>Cobro</small>'+(m.posnet?'<b class="chipy">'+esc(m.posnet)+'</b>':'<i>—</i>')+'</span></button>'; }).join("")+'</div>';
+  var res = '<div class="sec" style="margin-top:6px"><h2>Resumen rápido</h2><span>Tocá para ver el detalle</span></div><div class="cres"><div class="chead"><span>Medio</span><span>Se corta por</span><span>Se cobra con</span></div>'+
+    ms.map(function(m){ return '<button class="crow" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cv"><small>Se corta por</small>'+(m.corte?'<b class="chipk">'+esc(m.corte)+'</b>':'<i>—</i>')+'</span><span class="cv"><small>Se cobra con</small>'+(m.posnet?'<b class="chipy">'+esc(m.posnet)+'</b>':'<i>—</i>')+'</span></button>'; }).join("")+'</div>';
   var det = ms.map(function(m){
     var pl = D.planes.filter(function(p){return (p.medios||[]).indexOf(m.id)>=0});
     var hoyD = D.descuentos.filter(function(d){return d.medios && d.medios.indexOf(m.id)>=0 && (d.dias||[]).indexOf(hoyIdx)>=0});
     var hd = hoyD.map(function(d){return '<span class="tag '+(d.tipo==="reintegro"?"w":"ok")+'">Hoy '+esc(d.porcentaje)+'% '+esc(d.titulo)+'</span>'}).join("");
-    var paso1 = (m.corte||m.cortePasos) ? '<div class="paso"><div class="ph"><span class="pn1">1</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_CAJA+'</svg><span>Corte en IntelliMarket</span></div>'+(m.corte?'<div class="pval k">'+esc(m.corte)+'</div>':'')+(m.cortePasos?'<ol class="steps">'+pasosHTML(m.cortePasos)+'</ol>':'')+'</div>' : '';
-    var paso2 = (m.posnet||m.posnetPasos) ? '<div class="paso"><div class="ph"><span class="pn1">'+(paso1?2:1)+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_POS+'</svg><span>Cobro con</span></div>'+(m.posnet?'<div class="pval y">'+esc(m.posnet)+'</div>':'')+(m.posnetPasos?'<ol class="steps">'+pasosHTML(m.posnetPasos)+'</ol>':'')+'</div>' : '';
+    var paso1 = (m.corte||m.cortePasos) ? '<div class="paso"><div class="ph"><span class="pn1">1</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_CAJA+'</svg><span>Se corta por (IntelliMarket)</span></div>'+(m.corte?'<div class="pval k">'+esc(m.corte)+'</div>':'')+(m.cortePasos?'<ol class="steps">'+pasosHTML(m.cortePasos)+'</ol>':'')+'</div>' : '';
+    var paso2 = (m.posnet||m.posnetPasos) ? '<div class="paso"><div class="ph"><span class="pn1">'+(paso1?2:1)+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_POS+'</svg><span>Se cobra con</span></div>'+(m.posnet?'<div class="pval y">'+esc(m.posnet)+'</div>':'')+(m.posnetPasos?'<ol class="steps">'+pasosHTML(m.posnetPasos)+'</ol>':'')+'</div>' : '';
     var gen = m.pasos ? '<div class="paso"><div class="ph"><span>Paso a paso</span></div><ol class="steps">'+pasosHTML(m.pasos)+'</ol></div>' : '';
     var plh = pl.length ? '<p class="t" style="margin-top:12px">Planes disponibles</p>'+pl.map(function(p){
       return '<div class="plan"><span>'+esc(p.nombre)+(p.notas?' <span class="m">· '+esc(p.notas)+'</span>':'')+'</span><b>'+(+p.coef>1?'× '+coefTxt(p.coef)+' ('+pctTxt(p.coef)+')':'Sin recargo')+'</b></div>';
     }).join("") : "";
     return '<details class="card" id="med-'+esc(m.id)+'"><summary><div style="min-width:0"><p class="t">'+esc(m.nombre)+'</p><div class="m" style="font-size:14px">'+
-      [m.corte?'Corte: '+esc(m.corte):'', m.posnet?'Cobro: '+esc(m.posnet):''].filter(Boolean).join(' · ')+'</div>'+(hd?'<div class="tags">'+hd+'</div>':'')+'</div></summary><div class="body">'+
+      [m.corte?'Se corta por '+esc(m.corte):'', m.posnet?'se cobra con '+esc(m.posnet):''].filter(Boolean).join(' · ')+'</div>'+(hd?'<div class="tags">'+hd+'</div>':'')+'</div></summary><div class="body">'+
       paso1+paso2+gen+(m.notas?'<div class="note" style="white-space:pre-line">'+esc(m.notas)+'</div>':'')+plh+
       (pl.length?'<div style="margin-top:12px"><button class="btn small sec" data-m="'+esc(m.id)+'">Ver cuotas en la calculadora</button></div>':'')+'</div></details>';
   }).join("");
