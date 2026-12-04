@@ -212,7 +212,7 @@ nav button{min-height:56px}
     <label class="f" for="qPrecio">o escribí el código o el nombre</label>
     <input id="qPrecio" type="search" inputmode="search" autocomplete="off" placeholder="Ej: 7790040… o alfajor">
     <div id="pRes"></div>
-    <p class="m" id="pInfo" style="padding:4px"></p>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><p class="m" id="pInfo" style="padding:4px;margin:0"></p><button class="btn ghost small" id="btnMudo" type="button"></button></div>
   </section>
 
   <section class="view" id="v-forms">
@@ -727,6 +727,22 @@ if(WEB){
     if(!j) return; LISTA_EXT = Array.isArray(j) ? j : (j.productos||[]); LISTA_EXT_FECHA = j.actualizado||""; renderPrecio();
   }).catch(function(){});
 }
+var AC=null, MUDO=false; try{ MUDO = localStorage.getItem("caja_mudo")==="1"; }catch(e){}
+function audioInit(){ try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(e){ AC=null; } }
+function nota(f, t0, dur, vol){
+  var o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+t0;
+  o.type="sine"; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.008); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
+  var o2=AC.createOscillator(), g2=AC.createGain(); o2.type="sine"; o2.frequency.setValueAtTime(f*2,t);
+  g2.gain.setValueAtTime(0.0001,t); g2.gain.exponentialRampToValueAtTime(vol*0.18,t+0.006); g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.6);
+  o2.connect(g2); g2.connect(AC.destination); o2.start(t); o2.stop(t+dur);
+}
+function sonido(ok){
+  if(MUDO) return; audioInit(); if(!AC) return;
+  try{ if(ok){ nota(1568,0,0.09,0.32); nota(2093,0.095,0.16,0.32); } else { nota(587,0,0.13,0.28); nota(440,0.15,0.22,0.28); } }catch(e){}
+}
+function pintarMudo(){ var b=$("btnMudo"); if(b) b.textContent = MUDO ? "🔇 Sonido apagado" : "🔊 Sonido activado"; }
 var scanStream=null, scanCtl=null, scanCb=null, scanLoop=null, zxLoad=null;
 function cerrarScan(){
   $("scan").classList.remove("on");
@@ -783,7 +799,9 @@ function linterna(st){
   }catch(e){}
 }
 $("scanClose").onclick=cerrarScan;
-$("btnScan").onclick=function(){ abrirScan(function(code){ $("qPrecio").value=code; mostrarProducto(buscarCodigo(code), code); }); };
+$("btnScan").onclick=function(){ audioInit(); abrirScan(function(code){ $("qPrecio").value=code; var p=buscarCodigo(code); mostrarProducto(p, code); sonido(!!p); }); };
+$("btnMudo").onclick=function(){ MUDO=!MUDO; try{localStorage.setItem("caja_mudo",MUDO?"1":"0")}catch(e){} pintarMudo(); if(!MUDO) sonido(true); };
+pintarMudo();
 
 function renderAll(){renderHeader();renderNet();renderHoy();renderCobrar();fillCalcSelects();renderForms();renderPrecio();if(EN_DEMO&&!$("demoBar")){var d=document.createElement("div");d.id="demoBar";d.className="demo";d.textContent="DEMO · PRECIOS DE PRUEBA";$("bar").after(d);}}
 
@@ -899,7 +917,7 @@ function edList(k){
   });
   $("edMain").querySelectorAll("[data-scanf]").forEach(function(b){b.onclick=function(){
     var inp=b.previousElementSibling;
-    abrirScan(function(code){ inp.value=code; inp.dispatchEvent(new Event("input")); var ya=buscarCodigo(code); toast(ya&&ya!==arr[+b.dataset.scanf]?"Ojo: ese código ya está cargado":"Código cargado"); });
+    audioInit(); abrirScan(function(code){ sonido(true); inp.value=code; inp.dispatchEvent(new Event("input")); var ya=buscarCodigo(code); toast(ya&&ya!==arr[+b.dataset.scanf]?"Ojo: ese código ya está cargado":"Código cargado"); });
   }});
 }
 $("edDownload").onclick = function(){
