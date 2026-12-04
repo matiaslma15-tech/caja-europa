@@ -30,7 +30,7 @@ img,svg,video{max-width:100%}
 #avisoTop{background:#0B0B0F;color:#fff;font-size:13px;font-weight:500;padding:9px 20px;display:flex;align-items:center;gap:8px;padding-top:calc(9px + env(safe-area-inset-top))}
 #avisoTop[hidden]{display:none}
 #avisoTop::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--yel)}
-#top{background:var(--top);color:#fff;padding:16px 20px 46px;padding-top:calc(16px + env(safe-area-inset-top))}
+#top{background:var(--top);color:#fff;padding:16px 20px 26px;padding-top:calc(16px + env(safe-area-inset-top))}
 #avisoTop:not([hidden])+#top{padding-top:16px}
 #top .toprow{display:flex;align-items:center;justify-content:space-between;max-width:600px;margin:0 auto}
 #top .logo{width:128px;height:38px;object-fit:cover;border-radius:10px;display:block}
@@ -44,7 +44,7 @@ img,svg,video{max-width:100%}
 .iconbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px}
 .iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
 .demo{background:var(--red);color:#fff;font-weight:800;text-align:center;padding:6px 10px;font-size:13px;letter-spacing:.08em}
-main#app{position:relative;margin:-28px auto 0;padding:0 16px 104px;max-width:600px}
+main#app{position:relative;margin:0 auto;padding:20px 16px 110px;max-width:600px}
 .view{display:none}.view.on{display:block}
 /* bloques */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:10px}
@@ -68,7 +68,8 @@ h2{font-family:var(--hd);font-size:17px;font-weight:700;color:var(--tx);margin:2
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:99px;min-height:44px;padding:10px 14px;font:inherit;font-size:14px;font-weight:500;white-space:nowrap}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--yel)}
 /* inicio y promociones */
-.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 10px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 4px 12px}
+#inicio>.sec:first-child,#promosDia>.sec:first-child{margin-top:6px}
 .sec h2{margin:0}
 .sec span{font-size:13px;color:var(--mut)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -207,7 +208,7 @@ nav#tabs button.on::after{background:var(--yel)}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Caja Europa">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
