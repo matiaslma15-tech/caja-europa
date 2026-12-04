@@ -23,10 +23,10 @@
    "id": "debito",
    "nombre": "Tarjeta de débito",
    "pasos": "SUBTOTAL y elegir DÉBITO.\nCargar el monto en el posnet y pasar o acercar la tarjeta.\nEsperar APROBADO y entregar copia al cliente.\nAbrochar el cupón del comercio al ticket.",
-   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa o Mastercard al cortar.\nNo se recibe Maestro.",
+   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa, Master o Cabal al cortar.\nNo se recibe Maestro.",
    "corte": "",
    "posnet": "Posnet Mercado Pago",
-   "variantes": "Visa Débito | VISA DÉBITO | Posnet Mercado Pago\nMastercard Débito | MASTERCARD DÉBITO | Posnet Mercado Pago\nCabal Débito | CABAL | Posnet Mercado Pago"
+   "variantes": "Visa Débito | VISA | Posnet Mercado Pago\nMaster Débito | MASTER | Posnet Mercado Pago\nCabal Débito | CABAL | Posnet Mercado Pago"
   },
   {
    "id": "credito",
@@ -35,7 +35,7 @@
    "notas": "Si el cliente elige cuotas con recargo, informarle el total ANTES de pasar la tarjeta.\n1 pago: sin interés con todas. Desde 2 cuotas: con recargo (ver calculadora). Naranja: 4 cuotas sin interés.",
    "corte": "",
    "posnet": "Posnet Mercado Pago",
-   "variantes": "Visa | VISA CRÉDITO | Posnet Mercado Pago\nMastercard | MASTERCARD CRÉDITO | Posnet Mercado Pago\nAmerican Express | AMERICAN EXPRESS | Posnet Mercado Pago\nNaranja | NARANJA | Posnet Mercado Pago | 4 cuotas sin interés\nMontemar | MONTEMAR | Posnet Mercado Pago"
+   "variantes": "Visa | VISA | Posnet Mercado Pago\nMaster | MASTER | Posnet Mercado Pago\nAmerican Express | AMEX | Posnet Mercado Pago\nNaranja | NARANJA | Posnet Mercado Pago | Plan Z o 4 cuotas sin interés\nMontemar | MONTEMAR | Posnet Mercado Pago"
   },
   {
    "id": "qr",
@@ -58,7 +58,7 @@
    "posnetPasos": "",
    "variantes": "",
    "pasos": "",
-   "notas": ""
+   "notas": "Todos los días: 2 cuotas sin interés."
   },
   {
    "id": "transfer",
@@ -149,7 +149,27 @@
    "minimo": 0,
    "minimo2": 0,
    "minimo23": 0,
-   "condiciones": "Solo con tarjeta Naranja. El resto de las cuotas, con coeficiente normal."
+   "condiciones": "Todos los días, solo con tarjeta Naranja. El resto de las cuotas, con coeficiente normal.",
+   "detalle": "Plan Z (1 pago) o 4 cuotas sin interés"
+  },
+  {
+   "nombre": "GoCuota",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "cuotasSI": "2",
+   "minimo": 0,
+   "minimo2": 0,
+   "minimo23": 0,
+   "detalle": "2 cuotas sin interés",
+   "soloSI": true,
+   "condiciones": "Todos los días. Se corta por GOCUOTA y se cobra en la plataforma GoCuota (computadora)."
   }
  ],
  "descuentos": [

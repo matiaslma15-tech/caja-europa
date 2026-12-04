@@ -399,10 +399,10 @@ nav#tabs button.on::after{background:var(--yel)}
    "id": "debito",
    "nombre": "Tarjeta de débito",
    "pasos": "SUBTOTAL y elegir DÉBITO.\nCargar el monto en el posnet y pasar o acercar la tarjeta.\nEsperar APROBADO y entregar copia al cliente.\nAbrochar el cupón del comercio al ticket.",
-   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa o Mastercard al cortar.\nNo se recibe Maestro.",
+   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa, Master o Cabal al cortar.\nNo se recibe Maestro.",
    "corte": "",
    "posnet": "Posnet Mercado Pago",
-   "variantes": "Visa Débito | VISA DÉBITO | Posnet Mercado Pago\nMastercard Débito | MASTERCARD DÉBITO | Posnet Mercado Pago\nCabal Débito | CABAL | Posnet Mercado Pago"
+   "variantes": "Visa Débito | VISA | Posnet Mercado Pago\nMaster Débito | MASTER | Posnet Mercado Pago\nCabal Débito | CABAL | Posnet Mercado Pago"
   },
   {
    "id": "credito",
@@ -411,7 +411,7 @@ nav#tabs button.on::after{background:var(--yel)}
    "notas": "Si el cliente elige cuotas con recargo, informarle el total ANTES de pasar la tarjeta.\n1 pago: sin interés con todas. Desde 2 cuotas: con recargo (ver calculadora). Naranja: 4 cuotas sin interés.",
    "corte": "",
    "posnet": "Posnet Mercado Pago",
-   "variantes": "Visa | VISA CRÉDITO | Posnet Mercado Pago\nMastercard | MASTERCARD CRÉDITO | Posnet Mercado Pago\nAmerican Express | AMERICAN EXPRESS | Posnet Mercado Pago\nNaranja | NARANJA | Posnet Mercado Pago | 4 cuotas sin interés\nMontemar | MONTEMAR | Posnet Mercado Pago"
+   "variantes": "Visa | VISA | Posnet Mercado Pago\nMaster | MASTER | Posnet Mercado Pago\nAmerican Express | AMEX | Posnet Mercado Pago\nNaranja | NARANJA | Posnet Mercado Pago | Plan Z o 4 cuotas sin interés\nMontemar | MONTEMAR | Posnet Mercado Pago"
   },
   {
    "id": "qr",
@@ -434,7 +434,7 @@ nav#tabs button.on::after{background:var(--yel)}
    "posnetPasos": "",
    "variantes": "",
    "pasos": "",
-   "notas": ""
+   "notas": "Todos los días: 2 cuotas sin interés."
   },
   {
    "id": "transfer",
@@ -525,7 +525,27 @@ nav#tabs button.on::after{background:var(--yel)}
    "minimo": 0,
    "minimo2": 0,
    "minimo23": 0,
-   "condiciones": "Solo con tarjeta Naranja. El resto de las cuotas, con coeficiente normal."
+   "condiciones": "Todos los días, solo con tarjeta Naranja. El resto de las cuotas, con coeficiente normal.",
+   "detalle": "Plan Z (1 pago) o 4 cuotas sin interés"
+  },
+  {
+   "nombre": "GoCuota",
+   "dias": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "cuotasSI": "2",
+   "minimo": 0,
+   "minimo2": 0,
+   "minimo23": 0,
+   "detalle": "2 cuotas sin interés",
+   "soloSI": true,
+   "condiciones": "Todos los días. Se corta por GOCUOTA y se cobra en la plataforma GoCuota (computadora)."
   }
  ],
  "descuentos": [
@@ -734,7 +754,8 @@ function cardDto(d){
 }
 function cardSI(b){
   var r=[]; if(+b.minimo2>0) r.push('2 cuotas desde '+money0(b.minimo2)); if(+b.minimo23>0) r.push('2 y 3 cuotas desde '+money0(b.minimo23));
-  if(siCuotas(b).length) r.push(siCuotas(b).join(" y ")+' cuotas sin interés'+(+b.minimo>0?' desde '+money0(b.minimo):''));
+  if(b.detalle) r.push(b.detalle+(+b.minimo>0?' desde '+money0(b.minimo):''));
+  else if(siCuotas(b).length) r.push(siCuotas(b).join(" y ")+' cuotas sin interés'+(+b.minimo>0?' desde '+money0(b.minimo):''));
   return '<div class="pc2"><div class="pv">0%</div><div class="pt">'+esc(b.nombre)+'</div><div class="pd">'+esc(r.join("\n"))+'</div>'+
     '<button class="btn small sec" data-si="'+D.cuotasSinInteres.indexOf(b)+'">Ver cuotas</button></div>';
 }
@@ -878,6 +899,7 @@ function listaPlanes(){
   var medio=$("cMedio").value||medioCalc();
   var pl=D.planes.map(function(p,i){return [p,i]}).filter(function(x){return (x[0].medios||[]).indexOf(medio)>=0});
   var b=tabCalc>=0?D.cuotasSinInteres[tabCalc]:null;
+  if(b && b.soloSI) pl=[];
   if(b && beneficioActivo(b)) siCuotas(b).forEach(function(n){ if(!pl.some(function(x){return +x[0].cuotas===n})) pl.push([{nombre:n+" cuotas",cuotas:n,coef:1,notas:b.nombre},"x"+n]); });
   pl.sort(function(a,c){return (+a[0].cuotas)-(+c[0].cuotas)});
   if(!pl.some(function(x){return x[1]===planSel})) planSel = pl.length ? pl[0][1] : -1;
@@ -909,7 +931,7 @@ function renderTabs(monto){
       if(+b.minimo23>0 && monto>=+b.minimo23) av='<div class="aviso ok">✔ 2 y 3 cuotas sin interés.</div>';
       else if(+b.minimo2>0 && monto>=+b.minimo2) av='<div class="aviso ok">✔ 2 cuotas sin interés.'+(+b.minimo23>0?' Faltan '+money0(+b.minimo23-monto)+' para 3 sin interés.':'')+'</div>';
       else if(+b.minimo2>0) av='<div class="aviso">Faltan '+money0(+b.minimo2-monto)+' para 2 cuotas sin interés (desde '+money0(b.minimo2)+').</div>';
-      if(siCuotas(b).length){ var cs=siCuotas(b).join(" y "); av = (monto>=(+b.minimo||0)) ? '<div class="aviso ok">✔ '+cs+' cuotas sin interés con '+esc(b.nombre)+'. El resto, con coeficiente normal.</div>' : '<div class="aviso">Faltan '+money0((+b.minimo||0)-monto)+' para '+cs+' cuotas sin interés.</div>'; }
+      if(siCuotas(b).length){ var cs=siCuotas(b).join(" y "); av = (monto>=(+b.minimo||0)) ? '<div class="aviso ok">✔ '+(b.detalle?esc(b.detalle):cs+' cuotas sin interés')+' con '+esc(b.nombre)+'.'+(b.soloSI?'':' El resto, con coeficiente normal.')+'</div>' : '<div class="aviso">Faltan '+money0((+b.minimo||0)-monto)+' para '+cs+' cuotas sin interés.</div>'; }
     }
   }
   $("cAviso").innerHTML=av;
@@ -1082,7 +1104,7 @@ var SCHEMAS = {
   descuentos:{titulo:"Descuentos por día",nuevo:{titulo:"Nuevo descuento",dias:[],medios:[],porcentaje:10,minimo:0,tope:0,tipo:"caja",condiciones:""},
     campos:[["titulo","Nombre","text"],["dias","Días","dias"],["medios","Medios de pago (ninguno marcado = cualquiera)","medios"],["porcentaje","Porcentaje %","number"],["minimo","Compra mínima en $ (0 = sin mínimo)","number"],["tope","Tope en $ (0 = sin tope)","number"],["tipo","Tipo","tipo"],["condiciones","Condiciones","textarea"]]},
   cuotasSinInteres:{titulo:"Cuotas sin interés (Mercado Pago, Naranja, etc.)",nuevo:{nombre:"Nuevo beneficio",dias:[0,1,2,3,4,5,6],cuotasSI:"",minimo:0,minimo2:0,minimo23:0,condiciones:""},
-    campos:[["nombre","Nombre (pestaña de la calculadora)","text"],["dias","Días que aplica","dias"],["cuotasSI","Cuotas sin interés (ej: 4, o 3,6)","text"],["minimo","Monto mínimo para esas cuotas ($, 0 = cualquier monto)","number"],["minimo2","Regla escalonada: mínimo para 2 cuotas sin interés ($, 0 = no aplica)","number"],["minimo23","Regla escalonada: mínimo para 2 y 3 cuotas sin interés ($, 0 = no aplica)","number"],["condiciones","Condiciones","textarea"]]},
+    campos:[["nombre","Nombre (pestaña de la calculadora)","text"],["dias","Días que aplica","dias"],["cuotasSI","Cuotas sin interés (ej: 4, o 3,6)","text"],["minimo","Monto mínimo para esas cuotas ($, 0 = cualquier monto)","number"],["minimo2","Regla escalonada: mínimo para 2 cuotas sin interés ($, 0 = no aplica)","number"],["minimo23","Regla escalonada: mínimo para 2 y 3 cuotas sin interés ($, 0 = no aplica)","number"],["detalle","Texto destacado (ej: Plan Z o 4 cuotas sin interés)","text"],["soloSI","En la calculadora, mostrar solo estas cuotas (no es tarjeta de crédito)","bool"],["condiciones","Condiciones","textarea"]]},
   novedades:{titulo:"Novedades y avisos",nuevo:{titulo:"",texto:"",desde:"",hasta:"",arriba:false},
     campos:[["titulo","Título (opcional)","text"],["texto","Texto","textarea"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"],["arriba","Mostrar también en la barra negra de arriba","bool"]]},
   promociones:{titulo:"Promociones de productos",nuevo:{titulo:"Nueva promoción",porcentaje:0,detalle:"",condicion:"",combinable:"",dias:[],desde:"",hasta:""},
