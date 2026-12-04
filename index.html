@@ -122,6 +122,22 @@ details[open] summary::after{transform:rotate(45deg)}
 details .body{padding:0 16px 16px}
 ol.steps{margin:4px 0 8px;padding-left:22px;font-size:16px}ol.steps li{margin:7px 0}
 .note{background:var(--warn2);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cgrid .ch{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line2)}
+.cgrid .cr{display:contents;font:inherit;color:inherit;text-align:left}
+.cgrid .cr>span{padding:10px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;min-height:52px;min-width:0;overflow-wrap:anywhere;font-size:14px;cursor:pointer;background:var(--card)}
+.cgrid .cr:last-child>span{border-bottom:0}
+.cgrid .cn{font-weight:700;overflow-wrap:normal!important;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
+.cgrid i{color:var(--mut);font-style:normal}
+.chipk,.chipy{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;line-height:1.25}
+.chipk{background:var(--ink);color:#fff}.chipy{background:var(--yel);color:#0B0B0F}
+.paso{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.paso .ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.paso .ph svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.paso .pn1{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--yel);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.pval{display:inline-block;margin-top:10px;font-family:var(--hd);font-weight:800;font-size:18px;padding:6px 12px;border-radius:10px}
+.pval.k{background:var(--ink);color:#fff}.pval.y{background:var(--yel);color:#0B0B0F}
+.paso ol.steps{margin-top:8px}
 .plan{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);padding:9px 0;font-size:15px}
 /* calculadora */
 .montocard{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.2)}
@@ -278,7 +294,7 @@ nav#tabs button.on::after{background:var(--yel)}
   </section>
 
   <section class="view" id="v-cobrar">
-    <input class="search" id="qCobrar" type="search" placeholder="Buscar medio de pago…">
+    <input class="search" id="qCobrar" type="search" placeholder="Buscar medio, corte o posnet…">
     <div id="listMedios"></div>
   </section>
 
@@ -316,7 +332,7 @@ nav#tabs button.on::after{background:var(--yel)}
   <button data-v="promos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0z"></path><circle cx="8" cy="8" r="1.4"></circle></svg>Promos</button>
   <button data-v="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path></svg>Cuotas</button>
   <button data-v="precio" id="navPrecio" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M12 8v8M16 8v8"></path></svg>Precios</button>
-  <button data-v="cobrar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19M6.5 14.5h4"></path></svg>Cobrar</button>
+  <button data-v="cobrar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19M6.5 14.5h4"></path></svg>Medios</button>
   <button data-v="forms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"></path><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4"></path></svg>Formularios</button>
 </nav>
 
@@ -606,7 +622,7 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTime
 /* ---------- header / red ---------- */
 var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var VISTA="inicio";
-var TITULOS={promos:"Promociones",cobrar:"Cómo cobrar",calc:"Cuotas con crédito",precio:"Consultar precio",forms:"Formularios"};
+var TITULOS={promos:"Promociones",cobrar:"Cortar y cobrar",calc:"Cuotas con crédito",precio:"Consultar precio",forms:"Formularios"};
 function tituloVista(){ var d=new Date(); $("hTitle").textContent = VISTA==="inicio" ? DIAS_L[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()] : TITULOS[VISTA]; }
 function renderHeader(){
   tituloVista();
@@ -697,22 +713,32 @@ function renderPromos(){
   $("promosDia").innerHTML=h; enlazarSI($("promosDia"));
 }
 /* ---------- COBRAR ---------- */
+function pasosHTML(t){ return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean).map(function(x){return "<li>"+esc(x)+"</li>"}).join(""); }
+var I_CAJA='<rect x="3" y="11" width="18" height="9" rx="2"></rect><path d="M6 11V5h8v6M8 8h4M7 15h.01M11 15h.01M15 15h.01"></path>';
+var I_POS='<rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M9 6.5h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h6"></path>';
 function renderCobrar(){
   var q = ($("qCobrar").value||"").toLowerCase();
-  var ms = D.medios.filter(function(m){return !q || (m.nombre+" "+m.pasos).toLowerCase().indexOf(q)>=0});
-  $("listMedios").innerHTML = ms.length ? ms.map(function(m){
-    var pasos = String(m.pasos||"").split("\n").filter(Boolean).map(function(p){return "<li>"+esc(p)+"</li>"}).join("");
+  var ms = D.medios.filter(function(m){return !q || [m.nombre,m.corte,m.posnet,m.pasos,m.cortePasos,m.posnetPasos].join(" ").toLowerCase().indexOf(q)>=0});
+  var res = '<div class="sec" style="margin-top:6px"><h2>Resumen rápido</h2><span>Tocá para ver el detalle</span></div><div class="cgrid"><div class="ch">Medio</div><div class="ch">Se corta por</div><div class="ch">Se cobra con</div>'+
+    ms.map(function(m){ return '<button class="cr" data-ab="'+esc(m.id)+'"><span class="cn">'+esc(m.nombre)+'</span><span class="cc">'+(m.corte?'<b class="chipk">'+esc(m.corte)+'</b>':'<i>—</i>')+'</span><span class="cp">'+(m.posnet?'<b class="chipy">'+esc(m.posnet)+'</b>':'<i>—</i>')+'</span></button>'; }).join("")+'</div>';
+  var det = ms.map(function(m){
     var pl = D.planes.filter(function(p){return (p.medios||[]).indexOf(m.id)>=0});
-    var plh = pl.length ? '<p class="t" style="margin-top:10px">Planes disponibles</p>'+pl.map(function(p){
+    var hoyD = D.descuentos.filter(function(d){return d.medios && d.medios.indexOf(m.id)>=0 && (d.dias||[]).indexOf(hoyIdx)>=0});
+    var hd = hoyD.map(function(d){return '<span class="tag '+(d.tipo==="reintegro"?"w":"ok")+'">Hoy '+esc(d.porcentaje)+'% '+esc(d.titulo)+'</span>'}).join("");
+    var paso1 = (m.corte||m.cortePasos) ? '<div class="paso"><div class="ph"><span class="pn1">1</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_CAJA+'</svg><span>Cortar en IntelliMarket</span></div>'+(m.corte?'<div class="pval k">'+esc(m.corte)+'</div>':'')+(m.cortePasos?'<ol class="steps">'+pasosHTML(m.cortePasos)+'</ol>':'')+'</div>' : '';
+    var paso2 = (m.posnet||m.posnetPasos) ? '<div class="paso"><div class="ph"><span class="pn1">'+(paso1?2:1)+'</span><svg viewBox="0 0 24 24" aria-hidden="true">'+I_POS+'</svg><span>Cobrar con</span></div>'+(m.posnet?'<div class="pval y">'+esc(m.posnet)+'</div>':'')+(m.posnetPasos?'<ol class="steps">'+pasosHTML(m.posnetPasos)+'</ol>':'')+'</div>' : '';
+    var gen = m.pasos ? '<div class="paso"><div class="ph"><span>Paso a paso</span></div><ol class="steps">'+pasosHTML(m.pasos)+'</ol></div>' : '';
+    var plh = pl.length ? '<p class="t" style="margin-top:12px">Planes disponibles</p>'+pl.map(function(p){
       return '<div class="plan"><span>'+esc(p.nombre)+(p.notas?' <span class="m">· '+esc(p.notas)+'</span>':'')+'</span><b>'+(+p.coef>1?'× '+coefTxt(p.coef)+' ('+pctTxt(p.coef)+')':'Sin recargo')+'</b></div>';
     }).join("") : "";
-    var hoyD = D.descuentos.filter(function(d){return d.medios && d.medios.indexOf(m.id)>=0 && (d.dias||[]).indexOf(hoyIdx)>=0});
-    var hd = hoyD.map(function(d){return '<span class="badge '+(d.tipo==="reintegro"?"b-reint":"b-caja")+'">Hoy: '+esc(d.porcentaje)+'% '+esc(d.titulo)+'</span>'}).join("");
-    return '<details class="card"><summary><div><p class="t">'+esc(m.nombre)+'</p>'+hd+'</div></summary><div class="body">'+
-      '<ol class="steps">'+pasos+'</ol>'+(m.notas?'<div class="note" style="white-space:pre-line">'+esc(m.notas)+'</div>':'')+plh+
-      (pl.length?'<div style="margin-top:12px"><button class="btn small sec" data-m="'+esc(m.id)+'">🧮 Ver cuotas en la calculadora</button></div>':'')+'</div></details>';
-  }).join("") : '<div class="card empty">Sin resultados.</div>';
+    return '<details class="card" id="med-'+esc(m.id)+'"><summary><div style="min-width:0"><p class="t">'+esc(m.nombre)+'</p><div class="m" style="font-size:14px">'+
+      [m.corte?'Corte: '+esc(m.corte):'', m.posnet?'Cobro: '+esc(m.posnet):''].filter(Boolean).join(' · ')+'</div>'+(hd?'<div class="tags">'+hd+'</div>':'')+'</div></summary><div class="body">'+
+      paso1+paso2+gen+(m.notas?'<div class="note" style="white-space:pre-line">'+esc(m.notas)+'</div>':'')+plh+
+      (pl.length?'<div style="margin-top:12px"><button class="btn small sec" data-m="'+esc(m.id)+'">Ver cuotas en la calculadora</button></div>':'')+'</div></details>';
+  }).join("");
+  $("listMedios").innerHTML = ms.length ? res+'<div class="sec"><h2>Paso a paso por medio</h2></div>'+det : '<div class="card empty">Sin resultados.</div>';
   $("listMedios").querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){fillCalcSelects();show("calc");$("cMonto").focus()}});
+  $("listMedios").querySelectorAll("[data-ab]").forEach(function(b){b.onclick=function(){ var d=$("med-"+b.dataset.ab); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); } }});
 }
 $("qCobrar").oninput = renderCobrar;
 
@@ -976,8 +1002,8 @@ var SCHEMAS = {
     campos:[["titulo","Título (opcional)","text"],["texto","Texto","textarea"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"],["arriba","Mostrar también en la barra negra de arriba","bool"]]},
   promociones:{titulo:"Promociones de productos",nuevo:{titulo:"Nueva promoción",porcentaje:0,detalle:"",condicion:"",combinable:"",dias:[],desde:"",hasta:""},
     campos:[["titulo","Nombre (ej: Bebidas, Productos sin TACC)","text"],["porcentaje","Descuento % (0 = sin porcentaje)","number"],["detalle","Detalle","textarea"],["condicion","Condición (ej: llevando 3 unidades)","text"],["combinable","¿Combinable con otras promos?","comb"],["dias","Días (ninguno = todos)","dias"],["desde","Desde (vacío = ya)","date"],["hasta","Hasta (vacío = sin fin)","date"]]},
-  medios:{titulo:"Medios de pago y cómo cobrar",nuevo:{id:"",nombre:"Nuevo medio",pasos:"",notas:""},
-    campos:[["nombre","Nombre","text"],["pasos","Pasos para cobrar (uno por renglón)","textarea"],["notas","Aviso importante","textarea"]]},
+  medios:{titulo:"Medios de pago (cortar y cobrar)",nuevo:{id:"",nombre:"Nuevo medio",corte:"",cortePasos:"",posnet:"",posnetPasos:"",pasos:"",notas:""},
+    campos:[["nombre","Nombre del medio","text"],["corte","Se corta por (como figura en IntelliMarket)","text"],["cortePasos","Pasos para cortar en IntelliMarket (uno por renglón)","textarea"],["posnet","Se cobra con (posnet, terminal, QR o plataforma)","text"],["posnetPasos","Pasos para cobrar (uno por renglón)","textarea"],["pasos","Paso a paso general (texto anterior; podés pasarlo a los campos de arriba)","textarea"],["notas","Aviso importante","textarea"]]},
   planes:{titulo:"Planes, cuotas y coeficientes",nuevo:{nombre:"Nuevo plan",medios:[],cuotas:1,coef:1,notas:""},
     campos:[["nombre","Nombre","text"],["medios","Medios donde aplica","medios"],["cuotas","Cantidad de cuotas","number"],["coef","Coeficiente (ej. 1,0481 · 1 = sin recargo)","coef"],["notas","Notas","text"]]},
   encargados:{titulo:"Encargados y PIN",nuevo:{nombre:"Nuevo encargado",hash:""},
