@@ -23,10 +23,10 @@
    "id": "debito",
    "nombre": "Tarjeta de débito",
    "pasos": "SUBTOTAL y elegir DÉBITO.\nCargar el monto en el posnet y pasar o acercar la tarjeta.\nEsperar APROBADO y entregar copia al cliente.\nAbrochar el cupón del comercio al ticket.",
-   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa o Mastercard al cortar.",
+   "notas": "Siempre 1 pago. Pedir DNI si el monto supera el límite que fije la empresa.\nIndicar si la tarjeta es Visa o Mastercard al cortar.\nNo se recibe Maestro.",
    "corte": "",
    "posnet": "Posnet Mercado Pago",
-   "variantes": "Visa Débito | VISA DÉBITO | Posnet Mercado Pago\nMastercard Débito | MASTERCARD DÉBITO | Posnet Mercado Pago"
+   "variantes": "Visa Débito | VISA DÉBITO | Posnet Mercado Pago\nMastercard Débito | MASTERCARD DÉBITO | Posnet Mercado Pago\nCabal Débito | CABAL | Posnet Mercado Pago"
   },
   {
    "id": "credito",
