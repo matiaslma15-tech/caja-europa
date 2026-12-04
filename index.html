@@ -102,6 +102,26 @@ input.big{font-size:28px;font-weight:800;padding:12px}
 .search{margin-bottom:10px}
 .form a.btn{margin-top:10px}
 .banner{background:var(--warn2);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+/* precios / escáner */
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:var(--r);background:var(--blue);color:#fff;font:inherit;font-size:19px;font-weight:800;box-shadow:inset 0 -5px 0 var(--yel)}
+.scanbtn b{font-size:26px;font-weight:400}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0;text-align:center}
+.pcard .pn{font-size:19px;font-weight:800;line-height:1.25}
+.pcard .pp{display:inline-block;margin:10px 0 6px;background:var(--yel);color:#d0000a;font-size:42px;font-weight:900;letter-spacing:-.02em;border-radius:14px;padding:4px 18px;line-height:1.15}
+.pcard .pc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;letter-spacing:.12em;color:var(--tx)}
+.pcard.nf .pc{font-size:28px;font-weight:700}
+.plist .pi{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:inherit;color:var(--tx);min-height:52px}
+.plist .pi b{white-space:nowrap;color:#d0000a}
+#scan{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
+#scan.on{display:flex}
+#scan video{flex:1;width:100%;object-fit:cover;min-height:0}
+#scan .guide{position:absolute;left:8%;right:8%;top:50%;height:26%;transform:translateY(-50%);border:3px solid var(--yel);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+#scan .guide::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--red);box-shadow:0 0 8px var(--red);animation:scanl 1.6s ease-in-out infinite}
+@keyframes scanl{0%,100%{transform:translateY(-30px)}50%{transform:translateY(30px)}}
+#scan .sbar{position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+#scan .smsg{color:#fff;text-align:center;font-size:16px}
+#scan .torch{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:22px;display:none}
+.demo{background:var(--red);color:#fff;font-weight:800;text-align:center;padding:6px 10px;font-size:14px;letter-spacing:.06em}
 /* editor */
 #ed{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow:auto}
 #ed.on{display:block}
@@ -187,6 +207,14 @@ nav button{min-height:56px}
     <p class="m" style="padding:0 4px">Total = monto × coeficiente de cada plan, igual que la planilla de costos financieros. Sin descuentos. Si el sistema de caja calcula distinto, manda el ticket.</p>
   </section>
 
+  <section class="view" id="v-precio">
+    <button class="scanbtn" id="btnScan"><b>📷</b> Escanear código</button>
+    <label class="f" for="qPrecio">o escribí el código o el nombre</label>
+    <input id="qPrecio" type="search" inputmode="search" autocomplete="off" placeholder="Ej: 7790040… o alfajor">
+    <div id="pRes"></div>
+    <p class="m" id="pInfo" style="padding:4px"></p>
+  </section>
+
   <section class="view" id="v-forms">
     <div id="formsOff" class="banner" style="display:none">Sin conexión: los formularios necesitan señal. Todo lo demás funciona igual.</div>
     <div id="listForms"></div>
@@ -197,6 +225,7 @@ nav button{min-height:56px}
   <button data-v="hoy" class="on"><b>📅</b>Hoy</button>
   <button data-v="cobrar"><b>💳</b>Cobrar</button>
   <button data-v="calc"><b>🧮</b>Calculadora</button>
+  <button data-v="precio" id="navPrecio" style="display:none"><b>🔍</b>Precios</button>
   <button data-v="forms"><b>📝</b>Formularios</button>
 </nav>
 
@@ -208,6 +237,8 @@ nav button{min-height:56px}
   </div>
 </div>
 
+<div id="scan"><video id="scanV" playsinline muted autoplay></video><div class="guide"></div><button class="torch" id="scanTorch" aria-label="Linterna">🔦</button>
+  <div class="sbar"><div class="smsg" id="scanMsg">Apuntá al código de barras</div><button class="btn block" id="scanClose" style="background:#fff;color:#14142b">Cancelar</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script id="datos" type="application/json">
@@ -413,7 +444,8 @@ function aplicaA(d,id){return !d.medios || !d.medios.length || d.medios.indexOf(
 function mediosTexto(d){return (d.medios&&d.medios.length) ? d.medios.map(medioNombre).join(", ") : "Cualquier medio de pago"}
 var WEB = /^https?:$/.test(location.protocol);
 var SITE_URL = "https://matiaslma15-tech.github.io/caja-europa/";
-var REPO_UP = "https://github.com/matiaslma15-tech/caja-europa/upload/main";
+var EN_DEMO = /\/demo\/?/.test(location.pathname);
+var REPO_UP = "https://github.com/matiaslma15-tech/caja-europa/upload/main" + (EN_DEMO ? "/demo" : "");
 var DRAFT_KEY = "cajaguia_borrador";
 var DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 var DIAS_L = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
@@ -654,7 +686,99 @@ function renderForms(){
   $("listForms").querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){ copiar(D.formularios[+b.dataset.copy].url); }});
 }
 
-function renderAll(){renderHeader();renderNet();renderHoy();renderCobrar();fillCalcSelects();renderForms()}
+/* ---------- PRECIOS / ESCÁNER ---------- */
+if(!Array.isArray(D.productos)) D.productos=[];
+var LISTA_EXT = [], LISTA_EXT_FECHA = "";
+function normCod(c){ return String(c||"").replace(/\D/g,"").replace(/^0+/,""); }
+function catalogo(){ return D.productos.concat(LISTA_EXT); }
+function buscarCodigo(c){
+  var n=normCod(c); if(!n) return null;
+  var L=catalogo(); for(var i=0;i<L.length;i++){ if(normCod(L[i].codigo)===n) return L[i]; }
+  return null;
+}
+function mostrarProducto(p, cod){
+  var f = p ? (p.actualizado || LISTA_EXT_FECHA || D.actualizado || "") : "";
+  $("pRes").innerHTML = p
+    ? '<div class="pcard"><div class="pn">'+esc(p.nombre)+'</div><div class="pp">'+money(+p.precio||0)+'</div><div class="pc">'+esc(p.codigo)+'</div>'+(f?'<div class="m" style="margin-top:6px">Precio al '+esc(f.split("-").reverse().join("/"))+'</div>':'')+'</div>'
+    : '<div class="pcard nf"><div class="pn">No está en la lista</div><div class="pc" style="margin:10px 0">'+esc(cod)+'</div><div class="m">Consultalo en el colector. El número de arriba es el código leído.</div></div>';
+  if(navigator.vibrate) try{navigator.vibrate(p?60:[60,60,60])}catch(e){}
+}
+function renderPrecio(){
+  var n = catalogo().length;
+  $("navPrecio").style.display = n ? "" : "none";
+  $("pInfo").textContent = n ? ((n===1?"1 producto":n+" productos")+" en la lista"+(EN_DEMO?" (demo)":"")+".") : "";
+}
+$("qPrecio").oninput = function(){
+  var q=this.value.trim(); if(!q){ $("pRes").innerHTML=""; return; }
+  if(/^\d{6,}$/.test(q.replace(/\s/g,""))){ var p=buscarCodigo(q); if(p||q.replace(/\s/g,"").length>=12){ mostrarProducto(p,q); return; } }
+  var ql=q.toLowerCase(); var r=catalogo().filter(function(p){return (p.nombre+" "+p.codigo).toLowerCase().indexOf(ql)>=0}).slice(0,30);
+  $("pRes").innerHTML = r.length ? '<div class="plist" style="margin-top:10px">'+r.map(function(p,i){return '<button class="pi" data-pi="'+i+'"><span>'+esc(p.nombre)+'</span><b>'+money(+p.precio||0)+'</b></button>'}).join("")+'</div>' : '<div class="card empty" style="margin-top:10px">Sin resultados.</div>';
+  $("pRes").querySelectorAll("[data-pi]").forEach(function(b){b.onclick=function(){ var p=r[+b.dataset.pi]; $("qPrecio").value=p.codigo; mostrarProducto(p,p.codigo); }});
+};
+if(WEB){
+  fetch("precios.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j) return; LISTA_EXT = Array.isArray(j) ? j : (j.productos||[]); LISTA_EXT_FECHA = j.actualizado||""; renderPrecio();
+  }).catch(function(){});
+}
+var scanStream=null, scanCtl=null, scanCb=null, scanLoop=null, zxLoad=null;
+function cerrarScan(){
+  $("scan").classList.remove("on");
+  if(scanLoop){ clearTimeout(scanLoop); scanLoop=null; }
+  if(scanCtl){ try{scanCtl.stop()}catch(e){} scanCtl=null; }
+  if(scanStream){ scanStream.getTracks().forEach(function(t){t.stop()}); scanStream=null; }
+  $("scanV").srcObject=null;
+}
+function leido(code){ var cb=scanCb; cerrarScan(); if(cb) cb(String(code)); }
+function cargarZX(){
+  if(window.ZXingBrowser) return Promise.resolve();
+  if(zxLoad) return zxLoad;
+  zxLoad = new Promise(function(ok,ko){ var s=document.createElement("script"); s.src=(EN_DEMO?"../":"")+"zxing-browser.min.js"; s.onload=ok; s.onerror=ko; document.head.appendChild(s); });
+  return zxLoad;
+}
+function abrirScan(cb){
+  scanCb=cb;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext){
+    toast("La cámara funciona desde la app instalada (link https)."); return;
+  }
+  $("scanMsg").textContent="Apuntá al código de barras"; $("scanTorch").style.display="none";
+  $("scan").classList.add("on");
+  var V=$("scanV"), cons={video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false};
+  var nativo = ("BarcodeDetector" in window);
+  (nativo ? BarcodeDetector.getSupportedFormats() : Promise.resolve([])).then(function(fmts){
+    var quiero=["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf"].filter(function(f){return fmts.indexOf(f)>=0});
+    if(nativo && quiero.indexOf("ean_13")>=0){
+      var det=new BarcodeDetector({formats:quiero});
+      return navigator.mediaDevices.getUserMedia(cons).then(function(st){
+        scanStream=st; V.srcObject=st; V.play().catch(function(){});
+        linterna(st);
+        var tick=function(){
+          if(!scanStream) return;
+          if(V.readyState>=2){ det.detect(V).then(function(r){ if(r&&r.length&&scanStream){ leido(r[0].rawValue); } else scanLoop=setTimeout(tick,120); }).catch(function(){ scanLoop=setTimeout(tick,200); }); }
+          else scanLoop=setTimeout(tick,150);
+        };
+        tick();
+      });
+    }
+    return cargarZX().then(function(){
+      var rd=new ZXingBrowser.BrowserMultiFormatReader();
+      return rd.decodeFromConstraints(cons, V, function(res){ if(res && $("scan").classList.contains("on")) leido(res.getText()); })
+        .then(function(ctl){ scanCtl=ctl; if(V.srcObject) linterna(V.srcObject); });
+    });
+  }).catch(function(e){
+    cerrarScan();
+    toast(e && e.name==="NotAllowedError" ? "Permití el uso de la cámara para escanear." : "No se pudo abrir la cámara.");
+  });
+}
+function linterna(st){
+  try{
+    var tr=st.getVideoTracks()[0], cap=tr.getCapabilities?tr.getCapabilities():{};
+    if(cap.torch){ var on=false; $("scanTorch").style.display="block"; $("scanTorch").onclick=function(){ on=!on; tr.applyConstraints({advanced:[{torch:on}]}).catch(function(){}); }; }
+  }catch(e){}
+}
+$("scanClose").onclick=cerrarScan;
+$("btnScan").onclick=function(){ abrirScan(function(code){ $("qPrecio").value=code; mostrarProducto(buscarCodigo(code), code); }); };
+
+function renderAll(){renderHeader();renderNet();renderHoy();renderCobrar();fillCalcSelects();renderForms();renderPrecio();if(EN_DEMO&&!$("demoBar")){var d=document.createElement("div");d.id="demoBar";d.className="demo";d.textContent="DEMO · PRECIOS DE PRUEBA";$("bar").after(d);}}
 
 /* ---------- MODO ENCARGADO ---------- */
 var SCHEMAS = {
@@ -670,6 +794,8 @@ var SCHEMAS = {
     campos:[["nombre","Nombre","text"],["medios","Medios donde aplica","medios"],["cuotas","Cantidad de cuotas","number"],["coef","Coeficiente (ej. 1,0481 · 1 = sin recargo)","coef"],["notas","Notas","text"]]},
   encargados:{titulo:"Encargados y PIN",nuevo:{nombre:"Nuevo encargado",hash:""},
     campos:[["nombre","Nombre","text"],["hash","PIN (solo números, mínimo 4)","pin"]]},
+  productos:{titulo:"Lista de precios (productos)",nuevo:{codigo:"",nombre:"",precio:0},
+    campos:[["codigo","Código de barras","codigo"],["nombre","Nombre del producto","text"],["precio","Precio $","number"]]},
   formularios:{titulo:"Formularios",nuevo:{nombre:"Nuevo formulario",descripcion:"",url:"https://"},
     campos:[["nombre","Nombre","text"],["descripcion","Cuándo usarlo","text"],["url","Link del formulario","text"]]}
 };
@@ -727,6 +853,7 @@ function fieldHTML(k,idx,c,it){
   if(t==="dias") return h+'<div class="days">'+ORDEN.map(function(d){return '<label><input type="checkbox" data-dia="'+d+'" '+a+((v||[]).indexOf(d)>=0?" checked":"")+'>'+DIAS[d]+'</label>'}).join("")+'</div>';
   if(t==="coef") return h+'<input inputmode="decimal" data-coef="1" '+a+' value="'+esc(coefTxt(v))+'"><div class="m" style="margin-top:4px">Equivale a '+pctTxt(v)+' sobre el total</div>';
   if(t==="pin") return h+'<input type="password" inputmode="numeric" autocomplete="new-password" data-pin="1" '+a+' placeholder="'+(v?'•••• (dejar vacío para no cambiarlo)':'Asignar PIN')+'">'+(v?'<div class="m" style="margin-top:4px">✔ Tiene PIN asignado</div>':'<div class="m" style="margin-top:4px;color:#c62828">Sin PIN: no va a poder entrar</div>');
+  if(t==="codigo") return h+'<div style="display:flex;gap:8px"><input inputmode="numeric" '+a+' value="'+esc(v)+'" style="flex:1"><button class="btn small" data-scanf="'+idx+'" type="button">📷</button></div>';
   if(t==="medios") return h+'<div class="days">'+D.medios.map(function(m){return '<label><input type="checkbox" data-med="'+esc(m.id)+'" '+a+((v||[]).indexOf(m.id)>=0?" checked":"")+'>'+esc(m.nombre)+'</label>'}).join("")+'</div>';
   return h+'<input '+a+' value="'+esc(v)+'">';
 }
@@ -763,6 +890,10 @@ function edList(k){
     };
     el.oninput=h; el.onchange=h;
   });
+  $("edMain").querySelectorAll("[data-scanf]").forEach(function(b){b.onclick=function(){
+    var inp=b.previousElementSibling;
+    abrirScan(function(code){ inp.value=code; inp.dispatchEvent(new Event("input")); var ya=buscarCodigo(code); toast(ya&&ya!==arr[+b.dataset.scanf]?"Ojo: ese código ya está cargado":"Código cargado"); });
+  }});
 }
 $("edDownload").onclick = function(){
   var enc = D.encargados||[];
