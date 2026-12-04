@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141416">
+<meta name="color-scheme" content="only light">
 <title>Supermercado Europa · Línea de Caja</title>
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
@@ -13,16 +14,12 @@
 @font-face{font-family:"Jakarta";font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Jakarta";font-weight:800 900;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
 :root{
+  color-scheme:only light;
   --bg:#EFEFF1; --card:#FFFFFF; --tx:#0B0B0F; --mut:#5E6472; --line:#E2E2E6; --line2:#EEEEF1;
   --top:#141416; --ink:#0B0B0F; --yel:#FFE200; --red:#C0000A; --blue:#1428D0;
   --ok:#0E6B44; --ok2:#E4F4EC; --warn:#8A5200; --warn2:#FFF4D1; --seg:#DCDCE0;
   --ac:#0B0B0F; --ac2:#E7E7EA; --r:18px;
   --hd:"Jakarta","Plus Jakarta Sans",Inter,system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0E0E10; --card:#1A1B1E; --tx:#F2F2F4; --mut:#A2A5AE; --line:#2B2C31; --line2:#25262A;
-    --top:#000000; --ink:#000000; --red:#FF6B6B; --blue:#8C9BFF; --ok:#5FD28A; --ok2:#14301F; --warn:#FFD24D; --warn2:#352B0E; --seg:#2B2C31;
-    --ac:#F2F2F4; --ac2:#2B2C31;}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -784,18 +781,17 @@ if(WEB){
 }
 var AC=null, MUDO=false; try{ MUDO = localStorage.getItem("caja_mudo")==="1"; }catch(e){}
 function audioInit(){ try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(e){ AC=null; } }
-function nota(f, t0, dur, vol){
-  var o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+t0;
-  o.type="sine"; o.frequency.setValueAtTime(f,t);
-  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.008); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
-  var o2=AC.createOscillator(), g2=AC.createGain(); o2.type="sine"; o2.frequency.setValueAtTime(f*2,t);
-  g2.gain.setValueAtTime(0.0001,t); g2.gain.exponentialRampToValueAtTime(vol*0.18,t+0.006); g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.6);
-  o2.connect(g2); g2.connect(AC.destination); o2.start(t); o2.stop(t+dur);
+function bip(f, t0, dur, vol){
+  var t=AC.currentTime+t0, o=AC.createOscillator(), lp=AC.createBiquadFilter(), g=AC.createGain();
+  o.type="square"; o.frequency.setValueAtTime(f,t);
+  lp.type="lowpass"; lp.frequency.setValueAtTime(f*2.2,t); lp.Q.setValueAtTime(0.7,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.004);
+  g.gain.setValueAtTime(vol,t+dur-0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(lp); lp.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
 }
 function sonido(ok){
   if(MUDO) return; audioInit(); if(!AC) return;
-  try{ if(ok){ nota(1568,0,0.09,0.32); nota(2093,0.095,0.16,0.32); } else { nota(587,0,0.13,0.28); nota(440,0.15,0.22,0.28); } }catch(e){}
+  try{ if(ok){ bip(2480,0,0.13,0.22); } else { bip(380,0,0.16,0.26); bip(380,0.22,0.16,0.26); } }catch(e){}
 }
 function pintarMudo(){ var b=$("btnMudo"); if(b) b.textContent = MUDO ? "🔇 Sonido apagado" : "🔊 Sonido activado"; }
 var scanStream=null, scanCtl=null, scanCb=null, scanLoop=null, zxLoad=null;
