@@ -2,7 +2,7 @@
  "ejemplo": false,
  "empresa": "Supermercado Europa",
  "sucursal": "Sucursal Maipú",
- "actualizado": "2026-12-03",
+ "actualizado": "2026-12-04",
  "encargados": [
   {
    "nombre": "Encargado general",
@@ -38,14 +38,14 @@
   {
    "id": "fcuyo",
    "nombre": "Financiaciones Cuyo",
-   "pasos": "SUBTOTAL y elegir FINANCIACIONES CUYO.\nIngresar a la plataforma de la financiera y cargar la operación.\nEsperar la aprobación y anotar el número de operación.\nCerrar la venta en caja con ese número.",
-   "notas": "Ejemplo: completar con el procedimiento real de la plataforma."
+   "pasos": "Cliente presentar limite consultado en Recepción junto con DNI (antes de facturar).\nCortar como \"Fin. Cuyo\" y entregar ticket, DNI y limite a recepcionista.",
+   "notas": "Indicar a recepcionista si en la totalidad se abona con este medio de pago."
   },
   {
    "id": "transfer",
    "nombre": "Transferencia",
-   "pasos": "Solo si la empresa lo habilita.\nPasar alias/CBU de la empresa.\nVerificar acreditación con el encargado antes de entregar la mercadería.",
-   "notas": "Ejemplo: confirmar con el encargado si se acepta."
+   "pasos": "\nPasar alias/CBU de la empresa.\nVerificar acreditación, captura y enviar comprobante a recepción.\nCortar como \"Cheque\"",
+   "notas": "Imprimir comprobante y presentar junto con planilla."
   }
  ],
  "planes": [
