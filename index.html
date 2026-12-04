@@ -201,6 +201,51 @@ nav#tabs button.on::after{background:var(--yel)}
 .edbar .btn{flex:1}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0B0B0F;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+
+/* ---------- PC / pantallas grandes ---------- */
+@media (hover:hover){
+  button,a,summary,.chip,.opt,.qa button,.pc2 .btn{cursor:pointer}
+  .qa button:hover,.chip:hover,.plist .pi:hover{border-color:#B9B9C0}
+  .opt:not(.on):hover{background:#F6F6F8}
+  .btn:hover{filter:brightness(.94)}
+  nav#tabs button:not(.on):hover{color:var(--tx)}
+}
+@media (min-width:960px){
+  body{padding-left:248px}
+  nav#tabs{top:0;bottom:0;left:0;right:auto;width:248px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:28px 14px}
+  nav#tabs::before{content:"LÍNEA DE CAJA";display:block;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--mut);padding:0 12px 14px}
+  nav#tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500}
+  nav#tabs button::after{display:none}
+  nav#tabs button.on{background:var(--ink);color:#fff;font-weight:700}
+  nav#tabs button.on svg{stroke:var(--yel)}
+  #avisoTop{padding-left:40px}
+  #top{padding:22px 40px 30px}
+  #top .toprow,#top .in{max-width:1120px}
+  #top .in{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  #top .in .lc{flex-basis:100%}
+  #top h1{font-size:34px;margin-top:2px}
+  #top .sub{margin:0 0 6px}
+  main#app{max-width:1200px;padding:28px 40px 60px}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .hero{padding:24px 26px}
+  .hero .h{font-size:24px}.hero .big{font-size:52px}
+  .qa{max-width:720px}
+  #v-cobrar,#v-precio{max-width:760px}
+  #listForms{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  #listForms>.m{grid-column:1/-1}
+  #listForms .card{margin:0}
+  #v-calc.on{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:28px;align-items:start}
+  #v-calc>*{grid-column:1}
+  #v-calc>#cTit{grid-column:2;grid-row:1;margin-top:0}
+  #v-calc>#cPlanes{grid-column:2;grid-row:2/span 7}
+  #v-calc .ctabs{margin-top:0}
+  .toast{bottom:32px;margin-left:124px}
+  #ed{left:0}
+  #edMain{max-width:1000px;padding:20px 32px 32px}
+  #ed .edlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;align-items:start}
+  #ed .edlist .edcard{margin:0}
+  #ed header .row{max-width:1000px;margin:0 auto}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -244,11 +289,11 @@ nav#tabs button.on::after{background:var(--yel)}
     </div>
     <div class="ctabs" id="cTabs"></div>
     <div id="cAviso"></div>
-    <h2>Cuotas con crédito <span id="cBase" class="m" style="font-family:Inter,sans-serif;font-weight:500;font-size:13px"></span></h2>
+    <h2 id="cTit">Cuotas con crédito <span id="cBase" class="m" style="font-family:Inter,sans-serif;font-weight:500;font-size:13px"></span></h2>
     <div id="cPlanes"></div>
     <div class="total"><div class="lbl">TOTAL A COBRAR</div><div class="val" id="rTotal">$ 0</div><div class="cuo" id="rCuota"></div></div>
     <div class="card res" id="rDet"></div>
-    <p class="m" style="padding:0 4px">Total = monto × coeficiente de cada plan, igual que la planilla de costos financieros. Sin descuentos. Si el sistema de caja calcula distinto, manda el ticket.</p>
+    <p class="m" id="cNota" style="padding:0 4px">Total = monto × coeficiente de cada plan, igual que la planilla de costos financieros. Sin descuentos. Si el sistema de caja calcula distinto, manda el ticket.</p>
   </section>
 
   <section class="view" id="v-precio">
@@ -1004,10 +1049,10 @@ function fieldHTML(k,idx,c,it){
 function edList(k){
   edSec=k; var S=SCHEMAS[k], arr=D[k];
   $("edMain").innerHTML = '<button class="btn ghost small" id="edBack">‹ Volver</button><h2>'+S.titulo+'</h2>'+
-    arr.map(function(it,idx){
+    '<div class="edlist">'+arr.map(function(it,idx){
       return '<div class="edcard">'+S.campos.map(function(c){return fieldHTML(k,idx,c,it)}).join("")+
       '<div class="edrow"><button class="btn small ghost" data-up="'+idx+'">↑ Subir</button><button class="btn small ghost" data-del="'+idx+'" style="color:#c62828">Eliminar</button></div></div>';
-    }).join("")+'<button class="btn sec block" id="edAdd">+ Agregar</button>';
+    }).join("")+'</div><button class="btn sec block" id="edAdd" style="margin-top:12px">+ Agregar</button>';
   $("edBack").onclick=edHome;
   $("edAdd").onclick=function(){
     var n=JSON.parse(JSON.stringify(S.nuevo));
@@ -1066,7 +1111,7 @@ if(WEB && "serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js
   function pintar(){
     box.innerHTML = '<p class="t">📲 Instalá la app en tu teléfono</p><div class="m">'+
       (iOS ? 'En Safari tocá <b>Compartir</b> (el cuadrado con la flecha) y después <b>Agregar a inicio</b>.'
-           : (deferred ? 'Queda con el logo en tu pantalla y funciona sin internet.' : 'Tocá los <b>⋮</b> de Chrome y elegí <b>Agregar a pantalla de inicio</b> o <b>Instalar app</b>.'))+
+           : (deferred ? 'Queda con el logo en tu pantalla y funciona sin internet.' : (matchMedia("(hover:hover)").matches ? 'En Chrome o Edge, tocá el ícono de instalar en la barra de direcciones (o el menú ⋮ → <b>Instalar</b>).' : 'Tocá los <b>⋮</b> de Chrome y elegí <b>Instalar app</b>.')))+
       '</div><div class="edrow">'+(deferred?'<button class="btn small" id="instBtn">Instalar</button>':'')+'<button class="btn small ghost" id="instNo">Ya está</button></div>';
     box.style.display="block";
     $("instNo").onclick=function(){ box.style.display="none"; try{localStorage.setItem("caja_inst_ok","1")}catch(e){} };
